@@ -181,6 +181,7 @@ workflows.
 - [Architecture](docs/ARCHITECTURE.md)
 - [API reference](docs/API.md)
 - [Deployment guide](docs/DEPLOYMENT.md)
+- [Railway deployment](docs/RAILWAY.md)
 - [Demo workflow](docs/DEMO.md)
 - [Database schema](docs/schema.json) (generate with `flask export-schema`)
 

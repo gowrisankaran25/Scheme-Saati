@@ -34,9 +34,12 @@ def _int(name: str, default: int) -> int:
 def _default_database_uri() -> str:
     if os.environ.get("DATABASE_URL"):
         url = os.environ["DATABASE_URL"]
-        # Heroku-style postgres:// URLs need the psycopg driver prefix.
+        # Railway/Heroku provide postgres:// or postgresql:// URLs. SQLAlchemy
+        # needs the psycopg (v3) driver prefix unless one is already present.
         if url.startswith("postgres://"):
             url = url.replace("postgres://", "postgresql+psycopg://", 1)
+        elif url.startswith("postgresql://"):
+            url = url.replace("postgresql://", "postgresql+psycopg://", 1)
         return url
     return "sqlite:///" + (DATABASE_DIR / "scheme_saathi.db").as_posix()
 
