@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import data_flag, verdict_badge, scheme_card, progress_bar with context %}
+{% block title %}{{ scheme.display_name }} — {{ APP_NAME }}{% endblock %}
+{% block description %}{{ scheme.short_description }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb-ss" aria-label="Breadcrumb">
+  <a href="{{ url_for('main.dashboard') }}">{{ t('nav.dashboard') }}</a>
+  <i class="bi bi-chevron-right fs-12"></i>
+  <a href="{{ url_for('schemes.browse') }}">{{ t('nav.schemes') }}</a>
+  <i class="bi bi-chevron-right fs-12"></i>
+  <span class="text-navy fw-700">{{ scheme.display_name }}</span>
+</nav>
+
+<div class="detail-hero mb-3">
+  <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+    <div class="d-flex gap-3 align-items-start">
+      <span class="feature-icon mb-0" style="flex:none"><i class="bi {{ category_icon(scheme.category) }}"></i></span>
+      <div>
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
+          <span class="chip">{{ category_label(scheme.category) }}</span>
+          <span class="chip"><i class="bi bi-building"></i>{{ 'Central government' if scheme.level == 'central' else ('State · ' ~ scheme.state) }}</span>
+          {{ data_flag(scheme) }}
+          {{ verdict_badge(assessment, short=false) }}
+        </div>
+        <h1>{{ scheme.display_name }}</h1>
+        <p class="text-muted-2 mb-0 max-65">{{ scheme.short_description }}</p>
+      </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      {% if current_user.is_authenticated %}
+        <form method="post" action="{{ url_for('schemes.toggle_save', slug=scheme.slug) }}" class="m-0">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn {{ 'btn-success' if saved else 'btn-ghost' }}" type="submit">
+            <i class="bi {{ 'bi-bookmark-fill' if saved else 'bi-bookmark' }} me-1"></i>{{ 'Saved' if saved else 'Save scheme' }}
+          </button>
+        </form>
+        <a class="btn btn-primary" href="{{ url_for('applications.new', scheme=scheme.id) }}">
+          <i class="bi bi-signpost-split me-1"></i>{{ t('common.apply') }}
+        </a>
+      {% else %}
+        <a class="btn btn-primary" href="{{ url_for('auth.login', next=request.path) }}"><i class="bi bi-box-arrow-in-right me-1"></i>{{ t('nav.login') }}</a>
+      {% endif %}
+      <a class="btn btn-ghost" href="{{ scheme.official_url }}" target="_blank" rel="noopener noreferrer">
+        <i class="bi bi-box-arrow-up-right me-1"></i>{{ t('schemes.official_link') }}
+      </a>
+    </div>
+  </div>
+
+  <div class="fact-grid mt-4">
+    <div class="fact"><div class="k">{{ t('common.department') }}</div><div class="v">{{ scheme.department }}</div></div>
+    <div class="fact"><div class="k">Benefit</div><div class="v">{{ scheme.benefits|truncate_words(6) if scheme.benefits else '—' }}</div></div>
+    <div class="fact"><div class="k">Application mode</div><div class="v">{{ (scheme.application_mode or 'online')|title }}</div></div>
+    <div class="fact"><div class="k">Income limit</div><div class="v">{{ scheme.income_limit|inr(compact=true) if scheme.income_limit else 'Not capped' }}</div></div>
+    <div class="fact"><div class="k">Age</div><div class="v">
+      {% if scheme.age_min and scheme.age_max %}{{ scheme.age_min }}–{{ scheme.age_max }} yrs
+      {% elif scheme.age_min %}From {{ scheme.age_min }} yrs
+      {% elif scheme.age_max %}Upto {{ scheme.age_max }} yrs
+      {% else %}Any age{% endif %}
+    </div></div>
+    <div class="fact"><div class="k">Last checked</div><div class="v">{{ scheme.last_checked_at|human_date if scheme.last_checked_at else 'Not verified yet' }}</div></div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-xl-8">
+    {% if assessment %}
+    <div class="card-ss pad mb-3">
+      <div class="section-head">
+        <div>
+          <h2 class="fs-5 mb-0">Your eligibility</h2>
+          <div class="sub">{{ assessment.summary }}</div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge-soft {{ 'green' if assessment.verdict == 'eligible' else ('amber' if assessment.verdict == 'potentially_eligible' else 'dark') }}">{{ assessment.score }}% match</span>
+          <span class="fs-12 text-muted-2">{{ assessment.confidence }}% confidence</span>
+        </div>
+      </div>
+      {% for rule in assessment.rules %}
+        <div class="rule-row">
+          <span class="status-icon {{ 'pass' if rule.status == 'passed' else ('fail' if rule.status == 'failed' else 'unknown') }}">
+            <i class="bi {{ 'bi-check-lg' if rule.status == 'passed' else ('bi-x-lg' if rule.status == 'failed' else 'bi-question-lg') }}"></i>
+          </span>
+          <div class="flex-grow-1">
+            <div class="label">{{ rule.label }}{% if not rule.is_hard %} <span class="badge-soft ms-1">preference</span>{% endif %}</div>
+            <div class="detail">Expected {{ rule.expected }} · Your profile: {{ rule.actual }}{% if rule.detail %} · {{ rule.detail }}{% endif %}</div>
+          </div>
+        </div>
+      {% endfor %}
+      {% if assessment.missing %}
+        <div class="disclaimer-bar mt-3">
+          <i class="bi bi-question-circle-fill"></i>
+          <span>We still need: {{ assessment.missing|map(attribute='label')|join(', ') }}. <a href="{{ url_for('auth.profile') }}">Update profile</a></span>
+        </div>
+      {% endif %}
+      <p class="text-muted-2 fs-12 mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>{{ t('elig.disclaimer') }}</p>
+    </div>
+    {% endif %}
+
+    <div class="card-ss pad mb-3">
+      <h2 class="fs-6">About this scheme</h2>
+      <p class="fs-14 lh-17">{{ scheme.description }}</p>
+      {% if scheme.target_beneficiaries %}
+        <h3 class="fs-6 mt-3">Who it is for</h3>
+        <p class="text-muted-2 fs-14 mb-0">{{ scheme.target_beneficiaries }}</p>
+      {% endif %}
+      {% if scheme.benefits %}
+        <h3 class="fs-6 mt-3">Benefits</h3>
+        <p class="fs-14 mb-0">{{ scheme.benefits }}</p>
+      {% endif %}
+      {% if scheme.eligibility_summary %}
+        <h3 class="fs-6 mt-3">Eligibility (official summary)</h3>
+        <p class="text-muted-2 fs-14 mb-0">{{ scheme.eligibility_summary }}</p>
+      {% endif %}
+      {% if scheme.tags %}
+        <div class="d-flex flex-wrap gap-1 mt-3">
+          {% for tag in scheme.tags %}<span class="chip">{{ tag }}</span>{% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="card-ss pad mb-3">
+      <h2 class="fs-6">{{ t('schemes.process') }}</h2>
+      {% if scheme.application_process %}
+        <div class="timeline-mini mt-3">
+          {% for step in scheme.application_process %}
+            <div class="item">
+              <span class="dot {{ 'green' if loop.first else '' }}"></span>
+              <strong class="d-block fs-13">{{ step.step }}</strong>
+              <span class="text-muted-2 fs-13">{{ step.detail }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted-2 fs-13 mb-0">No step-by-step process recorded. Use the official portal link above.</p>
+      {% endif %}
+      <div class="disclaimer-bar mt-3">
+        <i class="bi bi-shield-exclamation"></i>
+        <span>Scheme Saathi explains the process but never submits an application. Always apply on the official portal or at the designated office.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="card-ss pad mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="fs-6 mb-0">{{ t('schemes.documents') }}</h2>
+        {% if checklist %}<span class="badge-soft {{ 'green' if checklist.percent == 100 else 'amber' }}">{{ checklist.done }}/{{ checklist.total }}</span>{% endif %}
+      </div>
+      {% if checklist %}
+        {% for item in checklist['items'] %}
+          <div class="checklist-item">
+            <span class="mark {{ 'done' if item.matched_document }}"><i class="bi {{ 'bi-check-lg' if item.matched_document else 'bi-dash' }}"></i></span>
+            <div class="flex-grow-1">
+              <div class="fs-13 fw-700">{{ item.name }}{% if item.mandatory %} <span class="text-danger">*</span>{% endif %}</div>
+              <div class="text-muted-2 fs-12">{{ item.description or 'Required document' }}</div>
+              {% if item.matched_document %}
+                <a class="fs-12 fw-700" href="{{ url_for('documents.detail', document_id=item.matched_document.id) }}">{{ item.matched_document.filename }}</a>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+        <a class="btn btn-soft-blue btn-sm w-100 mt-3" href="{{ url_for('documents.index') }}"><i class="bi bi-cloud-arrow-up me-1"></i>Manage documents</a>
+      {% elif scheme.required_documents %}
+        {% for doc in scheme.required_documents %}
+          <div class="checklist-item">
+            <span class="mark"><i class="bi bi-dash"></i></span>
+            <div class="flex-grow-1">
+              <div class="fs-13 fw-700">{{ doc.name }}{% if doc.mandatory %} <span class="text-danger">*</span>{% endif %}</div>
+              <div class="text-muted-2 fs-12">{{ doc.description or 'Required document' }}</div>
+            </div>
+          </div>
+        {% endfor %}
+        <a class="btn btn-soft-blue btn-sm w-100 mt-3" href="{{ url_for('auth.login', next=request.path) }}">Sign in to track documents</a>
+      {% else %}
+        <p class="text-muted-2 fs-13 mb-0">No document list recorded for this scheme.</p>
+      {% endif %}
+    </div>
+
+    <div class="card-ss pad mb-3">
+      <h2 class="fs-6">{{ t('common.official_source') }}</h2>
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Source</span><strong>{{ scheme.source_name }}</strong></div>
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Data status</span><span>{{ data_flag(scheme) }}</span></div>
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Verified on</span><strong>{{ scheme.verified_at|human_date if scheme.verified_at else '—' }}</strong></div>
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Updated</span><strong>{{ scheme.updated_at|human_date }}</strong></div>
+      <a class="btn btn-ghost btn-sm w-100 mt-2" href="{{ scheme.source_url }}" target="_blank" rel="noopener noreferrer">View source <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+      <p class="text-muted-2 fs-12 mt-2 mb-0">Sample records are curated for this prototype. Confirm all amounts, dates and rules on the official portal before applying.</p>
+    </div>
+
+    {% if similar %}
+    <div class="card-ss pad">
+      <h2 class="fs-6">Similar schemes</h2>
+      {% for item in similar %}
+        <a class="d-flex gap-2 align-items-start py-2 {{ 'border-top' if not loop.first }} text-decoration-none" style="border-color: var(--ss-line) !important" href="{{ url_for('schemes.detail', slug=item.slug) }}">
+          <span class="cat-icon" style="width:34px;height:34px;border-radius:9px;font-size:.9rem"><i class="bi {{ category_icon(item.category) }}"></i></span>
+          <span class="min-w-0">
+            <span class="d-block fs-13 fw-800 text-navy">{{ item.display_name }}</span>
+            <span class="d-block text-muted-2 fs-12">{{ category_label(item.category) }}</span>
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,1 @@
+"""Document centre blueprint."""

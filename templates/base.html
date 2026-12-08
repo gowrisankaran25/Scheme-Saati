@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang or 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ APP_NAME }} — {{ APP_TAGLINE }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ APP_NAME }} helps citizens discover Indian government schemes, understand eligibility, prepare documents and follow official application steps.{% endblock %}">
+  <meta name="theme-color" content="#0a2540">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a2540'/%3E%3Cpath d='M18 40c6-2 10-6 14-14 4 8 8 12 14 14-6 2-10 6-14 14-4-8-8-12-14-14z' fill='%230f9d76'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/app.css') }}" rel="stylesheet">
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="{{ 'app-body' if current_user.is_authenticated else 'public-body' }}">
+
+{% if current_user.is_authenticated %}
+  {% include "partials/_sidebar.html" %}
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+{% endif %}
+
+<div class="{{ 'app-main' if current_user.is_authenticated else '' }}">
+  {% if current_user.is_authenticated %}
+    {% include "partials/_topbar.html" %}
+  {% else %}
+    {% include "partials/_public_nav.html" %}
+  {% endif %}
+
+  <main id="main" class="{{ 'app-content' if current_user.is_authenticated else '' }}">
+    {% if current_user.is_authenticated %}
+      {% include "partials/_flash.html" %}
+    {% else %}
+      <div class="container pt-3">{% include "partials/_flash.html" %}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% if current_user.is_authenticated %}
+    <footer class="app-footer">
+      <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+        <span><i class="bi bi-shield-check me-1"></i>{{ DISCLAIMER }}</span>
+        <span class="text-nowrap">{{ APP_NAME }} · {{ today.year }}</span>
+      </div>
+    </footer>
+  {% else %}
+    <footer class="border-top bg-white py-4 mt-5">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="brand-mark" aria-hidden="true"><i class="bi bi-flower2"></i></span>
+              <div class="brand-text"><strong>{{ APP_NAME }}</strong><span>{{ APP_TAGLINE }}</span></div>
+            </div>
+            <p class="text-muted-2 fs-13 mb-0 max-65">{{ DISCLAIMER }}</p>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <a class="nav-link-ss d-inline-block" href="{{ url_for('schemes.browse') }}">{{ t('nav.schemes') }}</a>
+            <a class="nav-link-ss d-inline-block" href="{{ url_for('auth.login') }}">{{ t('nav.login') }}</a>
+            <a class="btn btn-primary btn-sm ms-2" href="{{ url_for('auth.register') }}">{{ t('nav.register') }}</a>
+            <div class="text-muted-2 fs-12 mt-2">{{ APP_NAME }} · {{ today.year }} · Agentic AI hackathon prototype</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  {% endif %}
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  window.SS = {
+    lang: {{ (current_lang or 'en')|tojson }},
+    urls: {
+      chat: {{ url_for('chatbot.chat_api')|tojson }},
+      semantic: {{ url_for('schemes.semantic')|tojson }}
+    },
+    csrfToken: {{ csrf_token()|tojson }},
+    authenticated: {{ current_user.is_authenticated|tojson }}
+  };
+</script>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

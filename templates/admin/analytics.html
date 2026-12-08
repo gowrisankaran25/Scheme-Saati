@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.analytics') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ t('admin.analytics') }}</h1>
+    <p>Aggregate usage without exposing personal document contents.</p>
+  </div>
+</div>
+
+{% include "admin/_nav.html" %}
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-2">
+    <div class="stat-card"><span class="icon"><i class="bi bi-people"></i></span><div><div class="value">{{ data.totals.users }}</div><div class="label">Citizens</div></div></div>
+  </div>
+  <div class="col-6 col-lg-2">
+    <div class="stat-card"><span class="icon green"><i class="bi bi-person-plus"></i></span><div><div class="value">{{ data.totals.new_users_30d }}</div><div class="label">New, 30d</div></div></div>
+  </div>
+  <div class="col-6 col-lg-2">
+    <div class="stat-card"><span class="icon amber"><i class="bi bi-clipboard-check"></i></span><div><div class="value">{{ data.totals.checks_30d }}</div><div class="label">Checks, 30d</div></div></div>
+  </div>
+  <div class="col-6 col-lg-2">
+    <div class="stat-card"><span class="icon navy"><i class="bi bi-bookmark-heart"></i></span><div><div class="value">{{ data.totals.saved_schemes }}</div><div class="label">Saved</div></div></div>
+  </div>
+  <div class="col-6 col-lg-2">
+    <div class="stat-card"><span class="icon"><i class="bi bi-folder2-open"></i></span><div><div class="value">{{ data.totals.documents }}</div><div class="label">Documents</div></div></div>
+  </div>
+  <div class="col-6 col-lg-2">
+    <div class="stat-card"><span class="icon navy"><i class="bi bi-chat-left-text"></i></span><div><div class="value">{{ data.totals.chat_messages }}</div><div class="label">Chat messages</div></div></div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="card-ss pad mb-3">
+      <h2 class="fs-6">Growth and usage</h2>
+      <div style="position:relative;height:300px">
+        <canvas id="analyticsTimeseries" data-chart='{{ data.timeseries|tojson }}' role="img" aria-label="Sign-ups, checks and applications by month"></canvas>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card-ss pad h-100">
+          <h2 class="fs-6">Verdict mix, 30 days</h2>
+          <div style="position:relative;height:230px">
+            <canvas data-chart='{{ data.verdicts|tojson }}' data-chart-type="verdict" role="img" aria-label="Verdict mix"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card-ss pad h-100">
+          <h2 class="fs-6">Scheme level mix</h2>
+          <div style="position:relative;height:230px">
+            <canvas data-chart='{{ data.by_level|tojson }}' data-chart-type="doughnut" role="img" aria-label="Schemes by level"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card-ss pad h-100">
+          <h2 class="fs-6">Categories</h2>
+          <div style="position:relative;height:230px">
+            <canvas data-chart='{{ data.by_category|tojson }}' data-chart-type="bar" role="img" aria-label="Schemes by category"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card-ss pad h-100">
+          <h2 class="fs-6">Application stages</h2>
+          <div style="position:relative;height:230px">
+            <canvas data-chart='{{ data.application_status|tojson }}' data-chart-type="bar" role="img" aria-label="Application stages"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="card-ss pad mb-3">
+      <h2 class="fs-6">{{ t('admin.top_schemes') }}</h2>
+      {% for item in top_schemes %}
+        <div class="d-flex justify-content-between align-items-center gap-2 py-2 {{ 'border-top' if not loop.first }}" style="border-color: var(--ss-line) !important">
+          <div class="min-w-0">
+            <span class="d-block fs-13 fw-700 text-navy text-truncate">{{ item.name }}</span>
+            <span class="text-muted-2 fs-12">{{ category_label(item.category) }}</span>
+          </div>
+          <div class="text-end text-nowrap">
+            <span class="badge-soft blue">{{ item.views }} views</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="card-ss pad">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="fs-6 mb-0">Data freshness</h2>
+        <a class="fs-12 fw-700" href="{{ url_for('admin.freshness') }}">Details</a>
+      </div>
+      {% set ns = namespace(sample=0, verified=0) %}
+      {% for item in freshness %}
+        {% if item.data_status == 'verified' %}{% set ns.verified = ns.verified + 1 %}{% else %}{% set ns.sample = ns.sample + 1 %}{% endif %}
+      {% endfor %}
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Verified records</span><strong>{{ ns.verified }}</strong></div>
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Sample records</span><strong>{{ ns.sample }}</strong></div>
+      <p class="text-muted-2 fs-12 mt-2 mb-0">Sample records are labelled throughout the citizen UI and never presented as official verification.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}" defer></script>
+{% endblock %}

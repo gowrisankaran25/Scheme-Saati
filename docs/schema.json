@@ -1,0 +1,1179 @@
+{
+  "tables": {
+    "admin_users": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "admin_level",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "department",
+        "type": "VARCHAR(120)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "last_action_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "application_status_history": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "application_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(30)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "note",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "changed_by_id",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "applications": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "scheme_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(30)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "reference_no",
+        "type": "VARCHAR(30)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "notes",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "progress_percent",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "submitted_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "decided_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "last_activity_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "audit_logs": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "actor_id",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "action",
+        "type": "VARCHAR(60)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "entity",
+        "type": "VARCHAR(60)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "entity_id",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "ip_address",
+        "type": "VARCHAR(60)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "details",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "chat_messages": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "session_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "role",
+        "type": "VARCHAR(12)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "content",
+        "type": "TEXT",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "language",
+        "type": "VARCHAR(5)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "intent",
+        "type": "VARCHAR(40)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "sources",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "agent_trace",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "provider",
+        "type": "VARCHAR(30)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "latency_ms",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "chat_sessions": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "title",
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "language",
+        "type": "VARCHAR(5)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "is_active",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "citizen_profiles": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "full_name",
+        "type": "VARCHAR(150)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "date_of_birth",
+        "type": "DATE",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "gender",
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "state",
+        "type": "VARCHAR(80)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "district",
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "area_type",
+        "type": "VARCHAR(10)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "occupation",
+        "type": "VARCHAR(60)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "employment_sector",
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "annual_income",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "category",
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "family_size",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "landholding_acres",
+        "type": "FLOAT",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "education_level",
+        "type": "VARCHAR(40)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "is_student",
+        "type": "BOOLEAN",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "disability_percent",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "marital_status",
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "has_aadhaar",
+        "type": "BOOLEAN",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "has_bank_account",
+        "type": "BOOLEAN",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "is_bpl",
+        "type": "BOOLEAN",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "owns_pucca_house",
+        "type": "BOOLEAN",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "ration_card_type",
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "is_street_vendor",
+        "type": "BOOLEAN",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "is_artisan",
+        "type": "BOOLEAN",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "has_business",
+        "type": "BOOLEAN",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "is_woman_head",
+        "type": "BOOLEAN",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "eligibility_checks": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "scheme_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "verdict",
+        "type": "VARCHAR(30)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "score",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "reasons",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "missing_fields",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(30)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "eligibility_criteria": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "scheme_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "field",
+        "type": "VARCHAR(60)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "operator",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "value",
+        "type": "JSON",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "label",
+        "type": "VARCHAR(300)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "help_text",
+        "type": "VARCHAR(400)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "is_hard",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "sort_order",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "government_schemes": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "slug",
+        "type": "VARCHAR(120)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(200)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "name_ta",
+        "type": "VARCHAR(220)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "name_hi",
+        "type": "VARCHAR(220)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "short_description",
+        "type": "VARCHAR(400)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "description",
+        "type": "TEXT",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "department",
+        "type": "VARCHAR(200)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "level",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "state",
+        "type": "VARCHAR(80)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "category",
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "target_beneficiaries",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "benefits",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "eligibility_summary",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "application_process",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "application_mode",
+        "type": "VARCHAR(40)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "income_limit",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "age_min",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "age_max",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "official_url",
+        "type": "VARCHAR(400)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "source_name",
+        "type": "VARCHAR(120)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "source_url",
+        "type": "VARCHAR(400)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "data_status",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "verified_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "verified_by_id",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "last_checked_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "tags",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "view_count",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "notifications": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "category",
+        "type": "VARCHAR(30)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "title",
+        "type": "VARCHAR(200)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "message",
+        "type": "VARCHAR(800)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "link",
+        "type": "VARCHAR(400)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "is_read",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "read_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "scheduled_for",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "required_documents": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "scheme_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(200)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "description",
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "mandatory",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "accepted_formats",
+        "type": "VARCHAR(120)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "sort_order",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "saved_schemes": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "scheme_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "notes",
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "uploaded_documents": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "scheme_id",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "requirement_id",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "doc_type",
+        "type": "VARCHAR(80)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "original_filename",
+        "type": "VARCHAR(200)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "stored_filename",
+        "type": "VARCHAR(120)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "storage_path",
+        "type": "VARCHAR(400)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "mime_type",
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "size_bytes",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "sha256",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(30)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "ocr_backend",
+        "type": "VARCHAR(40)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "extracted_text",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "extracted_fields",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "confidence",
+        "type": "FLOAT",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "review_notes",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "is_reviewed",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "reviewed_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "consent_given",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ],
+    "users": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 1
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "password_hash",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "full_name",
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "phone",
+        "type": "VARCHAR(15)",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "role",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "preferred_language",
+        "type": "VARCHAR(5)",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "is_active",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "email_verified",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "terms_accepted_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "failed_login_count",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "locked_until",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "last_login_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": 0
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": 0
+      }
+    ]
+  },
+  "models": {
+    "AdminUser": "admin_users",
+    "Application": "applications",
+    "ApplicationStatusHistory": "application_status_history",
+    "AuditLog": "audit_logs",
+    "ChatMessage": "chat_messages",
+    "ChatSession": "chat_sessions",
+    "CitizenProfile": "citizen_profiles",
+    "EligibilityCheck": "eligibility_checks",
+    "EligibilityCriteria": "eligibility_criteria",
+    "GovernmentScheme": "government_schemes",
+    "Notification": "notifications",
+    "RequiredDocument": "required_documents",
+    "SavedScheme": "saved_schemes",
+    "UploadedDocument": "uploaded_documents",
+    "User": "users"
+  }
+}

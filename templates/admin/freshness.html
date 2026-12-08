@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.freshness') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ t('admin.freshness') }}</h1>
+    <p>Every scheme carries a data-status label. Sample records must be checked against the official source before being marked verified.</p>
+  </div>
+</div>
+
+{% include "admin/_nav.html" %}
+
+{% set ns = namespace(sample=0, verified=0) %}
+{% for item in items %}
+  {% if item.data_status == 'verified' %}{% set ns.verified = ns.verified + 1 %}{% else %}{% set ns.sample = ns.sample + 1 %}{% endif %}
+{% endfor %}
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3">
+    <div class="stat-card"><span class="icon amber"><i class="bi bi-info-circle"></i></span><div><div class="value">{{ ns.sample }}</div><div class="label">Sample records</div></div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card"><span class="icon green"><i class="bi bi-patch-check"></i></span><div><div class="value">{{ ns.verified }}</div><div class="label">Verified records</div></div></div>
+  </div>
+  <div class="col-12 col-md-6">
+    <div class="disclaimer-bar h-100">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+      <span>“Verified” in this prototype means an administrator compared the record with the official source. It is not a government certification and does not make Scheme Saathi an official channel.</span>
+    </div>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table class="table-ss">
+    <thead><tr><th>Scheme</th><th>Data status</th><th>Source</th><th>Verified on</th><th>Last updated</th><th class="text-end">{{ t('common.actions') }}</th></tr></thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td class="fw-700 text-navy">{{ item.name }}</td>
+          <td><span class="data-flag {{ item.data_status }}">{{ item.data_status }}</span></td>
+          <td class="text-muted-2">{{ item.source_name }}</td>
+          <td class="text-muted-2">{{ item.verified_at|human_date if item.verified_at else '—' }}</td>
+          <td class="text-muted-2">{{ item.updated_at|human_date }}</td>
+          <td class="text-end">
+            {% if item.data_status == 'verified' %}
+              <form method="post" action="{{ url_for('admin.unverify_scheme', scheme_id=item.id) }}" class="m-0 d-inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-ghost btn-sm" type="submit">Mark sample</button>
+              </form>
+            {% else %}
+              <form method="post" action="{{ url_for('admin.verify_scheme', scheme_id=item.id) }}" class="m-0 d-inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-soft-blue btn-sm" type="submit">{{ t('admin.verify') }}</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import empty_state with context %}
+{% block title %}{{ t('nav.notifications') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ t('nav.notifications') }}</h1>
+    <p>Updates about saved schemes, document checklists and application reminders.</p>
+  </div>
+  <div class="actions">
+    {% if notifications %}
+    <form method="post" action="{{ url_for('main.mark_all_notifications_read') }}" class="m-0">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-ghost" type="submit"><i class="bi bi-check2-all me-1"></i>Mark all as read</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="card-ss pad">
+      {% if notifications %}
+        {% for item in notifications %}
+          <div class="notif-row {{ 'unread' if not item.is_read }}">
+            <span class="ic"><i class="bi {{ item.icon or 'bi-bell' }}"></i></span>
+            <div class="flex-grow-1 min-w-0">
+              <div class="d-flex justify-content-between gap-2">
+                <div class="title">{{ item.title }}</div>
+                <span class="time text-nowrap">{{ item.created_at|timeago }}</span>
+              </div>
+              <div class="msg text-break">{{ item.message }}</div>
+              <div class="d-flex gap-2 mt-1 align-items-center">
+                {% if item.category %}<span class="chip">{{ item.category|replace('_', ' ')|title }}</span>{% endif %}
+                {% if not item.is_read %}<span class="badge-soft green">New</span>{% endif %}
+                <form method="post" action="{{ url_for('main.mark_notification_read', notification_id=item.id) }}" class="m-0">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-soft-blue btn-sm py-0" type="submit">{{ 'Open' if item.link else 'Mark read' }} <i class="bi bi-arrow-right"></i></button>
+                </form>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        {{ empty_state('bi-bell-slash', 'No notifications', t('dashboard.no_notifications'), url_for('main.dashboard'), 'Back to dashboard') }}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="card-ss pad">
+      <h2 class="fs-6">Notification types</h2>
+      <ul class="list-clean fs-13">
+        <li><i class="bi bi-bookmark-check-fill"></i><span>Confirmation when you save a scheme.</span></li>
+        <li><i class="bi bi-file-earmark-check-fill"></i><span>Document processing results and review reminders.</span></li>
+        <li><i class="bi bi-kanban-fill"></i><span>Application timeline updates and missing-document nudges.</span></li>
+        <li><i class="bi bi-stars"></i><span>New scheme matches found for your profile.</span></li>
+      </ul>
+      <p class="text-muted-2 fs-12 mb-0">Notifications are stored in this application only. No SMS or email is sent in this prototype.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

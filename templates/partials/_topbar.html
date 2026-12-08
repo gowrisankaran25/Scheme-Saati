@@ -1,0 +1,80 @@
+{% set ep = request.endpoint or '' %}
+<header class="app-topbar">
+  <button class="btn btn-icon sidebar-toggle" type="button" data-sidebar-toggle aria-label="{{ t('nav.menu') }}" aria-controls="appSidebar" aria-expanded="false">
+    <i class="bi bi-list"></i>
+  </button>
+  <div class="me-auto">
+    <div class="page-kicker">{{ APP_NAME }}</div>
+    <div class="page-title">
+      {% if ep == 'main.dashboard' %}{{ t('nav.dashboard') }}
+      {% elif ep.startswith('schemes.eligibility') %}{{ t('nav.eligibility') }}
+      {% elif ep.startswith('chatbot.') %}{{ t('nav.assistant') }}
+      {% elif ep.startswith('schemes.') %}{{ t('nav.schemes') }}
+      {% elif ep.startswith('documents.') %}{{ t('nav.documents') }}
+      {% elif ep.startswith('applications.') %}{{ t('nav.applications') }}
+      {% elif ep == 'main.saved_schemes' %}{{ t('nav.saved') }}
+      {% elif ep == 'main.notifications' %}{{ t('nav.notifications') }}
+      {% elif ep.startswith('auth.profile') or ep.startswith('auth.change') %}{{ t('nav.profile') }}
+      {% elif ep.startswith('admin.') %}{{ t('nav.admin') }}
+      {% else %}{{ APP_NAME }}{% endif %}
+    </div>
+  </div>
+
+  <a class="btn btn-icon d-none d-md-inline-flex" href="{{ url_for('schemes.browse') }}" title="{{ t('common.search') }}" aria-label="{{ t('common.search') }}">
+    <i class="bi bi-search"></i>
+  </a>
+
+  <div class="dropdown">
+    <button class="btn btn-icon position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ t('nav.notifications') }}">
+      <i class="bi bi-bell"></i>
+      {% if unread_notifications %}
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.6rem">{{ unread_notifications if unread_notifications < 10 else '9+' }}</span>
+      {% endif %}
+    </button>
+    <div class="dropdown-menu dropdown-menu-end shadow border-0 p-3" style="min-width: 280px">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <strong class="fs-13">{{ t('nav.notifications') }}</strong>
+        {% if unread_notifications %}<span class="badge-soft green">{{ unread_notifications }} new</span>{% endif %}
+      </div>
+      <p class="text-muted-2 fs-12 mb-2">{{ 'You have unread updates about schemes, documents and applications.' if unread_notifications else 'You are all caught up.' }}</p>
+      <a class="btn btn-soft-blue btn-sm w-100" href="{{ url_for('main.notifications') }}">{{ t('common.view_all') }}</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="btn btn-icon text-uppercase fw-800" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ t('common.language') }}" style="font-size:.72rem">
+      {{ current_lang }}
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+      {% for code, label in supported_languages.items() %}
+        <li><a class="dropdown-item {{ 'active' if code == current_lang }}" href="{{ url_for('main.switch_language', lang=code) }}">{{ label }}{% if code == current_lang %} <i class="bi bi-check2 ms-1"></i>{% endif %}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="dropdown">
+    <button class="btn p-1 border-0 d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      <span class="avatar">{{ (current_user.display_name or 'S')[0]|upper }}</span>
+      <span class="d-none d-xl-block text-start" style="line-height:1.1">
+        <span class="d-block fw-800 fs-13 text-navy">{{ current_user.display_name }}</span>
+        <span class="d-block text-muted-2 fs-12">{{ 'Admin' if current_user.is_admin else 'Citizen' }}</span>
+      </span>
+      <i class="bi bi-chevron-down fs-12 text-muted-2"></i>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+      <li><a class="dropdown-item" href="{{ url_for('auth.profile') }}"><i class="bi bi-person me-2"></i>{{ t('nav.profile') }}</a></li>
+      <li><a class="dropdown-item" href="{{ url_for('main.saved_schemes') }}"><i class="bi bi-bookmark me-2"></i>{{ t('nav.saved') }}</a></li>
+      {% if current_user.is_admin %}
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="{{ url_for('admin.dashboard') }}"><i class="bi bi-shield-lock me-2"></i>{{ t('nav.admin') }}</a></li>
+      {% endif %}
+      <li><hr class="dropdown-divider"></li>
+      <li>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="dropdown-item text-danger" type="submit"><i class="bi bi-box-arrow-right me-2"></i>{{ t('nav.logout') }}</button>
+        </form>
+      </li>
+    </ul>
+  </div>
+</header>

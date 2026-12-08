@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}{{ t('chat.title') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ t('chat.title') }}</h1>
+    <p>{{ t('chat.subtitle') }}</p>
+  </div>
+  <div class="actions">
+    <span class="badge-soft {{ 'green' if llm_mode != 'none' else 'blue' }}">
+      <i class="bi {{ 'bi-cpu' if llm_mode != 'none' else 'bi-shield-check' }}"></i>
+      {{ t('chat.online') if llm_mode != 'none' else t('chat.offline') }}
+    </span>
+    <form method="post" action="{{ url_for('chatbot.new_session') }}" class="m-0">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-ghost" type="submit"><i class="bi bi-plus-lg me-1"></i>{{ t('chat.new_chat') }}</button>
+    </form>
+  </div>
+</div>
+
+<div class="chat-shell" data-chat-shell data-session-id="{{ active_session.id if active_session else '' }}">
+  <aside class="chat-sessions">
+    <div class="head">
+      <strong class="fs-13 d-block">Conversations</strong>
+      <span class="text-muted-2 fs-12">Your history is private to your account.</span>
+    </div>
+    <div class="list">
+      {% if sessions %}
+        {% for item in sessions %}
+          <div class="d-flex align-items-center">
+            <a class="session-item {{ 'active' if active_session and item.id == active_session.id }} flex-grow-1" href="{{ url_for('chatbot.assistant', session=item.id) }}">
+              <i class="bi bi-chat-left-text"></i>
+              <span class="title">{{ item.title }}</span>
+            </a>
+            <form method="post" action="{{ url_for('chatbot.delete_session', session_id=item.id) }}" class="m-0" onsubmit="return confirm('Delete this conversation?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="del" type="submit" aria-label="Delete conversation"><i class="bi bi-trash3"></i></button>
+            </form>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted-2 fs-12 px-2 py-3 mb-0">No conversations yet. Ask your first question.</p>
+      {% endif %}
+    </div>
+  </aside>
+
+  <section class="chat-main">
+    <header class="chat-head">
+      <div class="d-flex align-items-center gap-2">
+        <span class="brand-mark" style="width:36px;height:36px;border-radius:11px;font-size:1rem"><i class="bi bi-stars"></i></span>
+        <div>
+          <strong class="d-block fs-13">Scheme Saathi assistant</strong>
+          <span class="text-muted-2 fs-12">7 agents · grounded in the scheme library</span>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <label class="visually-hidden" for="chatLanguage">{{ t('common.language') }}</label>
+        <select class="form-select form-select-sm" id="chatLanguage" data-chat-language style="width:auto">
+          {% for code, label in supported_languages.items() %}
+            <option value="{{ code }}" {{ 'selected' if code == current_lang }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </header>
+
+    <div class="chat-log" id="chatLog" data-chat-log aria-live="polite" aria-label="Conversation">
+      {% if not messages %}
+        <div class="msg-row">
+          <span class="msg-avatar"><i class="bi bi-stars"></i></span>
+          <div class="msg-bubble">
+            <p class="mb-2"><strong>Vanakkam! I am your Scheme Saathi assistant.</strong></p>
+            <p class="mb-2">I can find schemes that may fit your profile, explain eligibility rule by rule, list documents and outline official application steps. I never guess, and I never submit an application for you.</p>
+            <p class="mb-0 text-muted-2 fs-13">Try one of the suggestions below, or speak using the microphone.</p>
+          </div>
+        </div>
+      {% endif %}
+      {% for msg in messages %}
+        {% if msg.role == 'user' %}
+          <div class="msg-row user">
+            <span class="msg-avatar">{{ (current_user.display_name or 'S')[0]|upper }}</span>
+            <div class="msg-bubble">{{ msg.content }}</div>
+          </div>
+        {% else %}
+          <div class="msg-row">
+            <span class="msg-avatar"><i class="bi bi-stars"></i></span>
+            <div class="msg-bubble">
+              <div data-message-body>{{ msg.content }}</div>
+              {% if msg.sources %}
+                <div class="msg-sources">
+                  <div class="fs-12 fw-800 text-muted-2 mb-1">{{ t('chat.sources') }}</div>
+                  {% for source in msg.sources %}
+                    {% if source.url %}
+                      <a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title or source.name or 'Official source' }} <i class="bi bi-box-arrow-up-right"></i></a>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              {% endif %}
+              {% if msg.agent_trace %}
+                <details class="agent-trace">
+                  <summary>{{ t('chat.trace') }} · {{ msg.agent_trace|length }} steps</summary>
+                  {% for step in msg.agent_trace %}
+                    <div class="trace-step">
+                      <span class="dot-status {{ 'failed' if step.status == 'failed' }}"></span>
+                      <span><strong>{{ step.agent or step.node }}</strong> — {{ step.summary }}</span>
+                    </div>
+                  {% endfor %}
+                </details>
+              {% endif %}
+              <div class="msg-meta">
+                <span class="badge-soft {{ 'blue' if msg.provider == 'offline' else 'green' }}">{{ 'Offline reasoning' if msg.provider == 'offline' else 'AI-enhanced' }}</span>
+                {% if msg.intent %}<span class="chip">{{ msg.intent }}</span>{% endif %}
+                {% if msg.language %}<span class="chip text-uppercase">{{ msg.language }}</span>{% endif %}
+                <button class="btn btn-icon" style="width:30px;height:30px;border-radius:8px" type="button" data-speak="{{ msg.content|e }}" title="{{ t('chat.speak') }}" aria-label="{{ t('chat.speak') }}"><i class="bi bi-volume-up"></i></button>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="chat-suggestions" id="chatSuggestions" data-chat-suggestions>
+      {% set defaults = [
+        'Which schemes can help a farmer in Tamil Nadu?',
+        'What documents do I need for PM Kisan?',
+        'How do I apply for Ayushman Bharat?',
+        'Show my application status'
+      ] %}
+      {% for item in defaults %}
+        <button class="suggestion-chip" type="button" data-suggestion="{{ item }}">{{ item }}</button>
+      {% endfor %}
+    </div>
+
+    <form class="chat-composer" data-chat-form autocomplete="off">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="inner">
+        <button class="btn btn-icon mic-btn" type="button" data-mic title="{{ t('chat.voice') }}" aria-label="{{ t('chat.voice') }}"><i class="bi bi-mic"></i></button>
+        <label class="visually-hidden" for="chatInput">{{ t('chat.placeholder') }}</label>
+        <textarea class="form-control" id="chatInput" rows="1" name="message" placeholder="{{ t('chat.placeholder') }}" maxlength="1200" data-chat-input></textarea>
+        <button class="btn btn-primary send-btn" type="submit" data-chat-send aria-label="{{ t('chat.send') }}"><i class="bi bi-send"></i></button>
+      </div>
+      <div class="d-flex justify-content-between mt-2 px-1">
+        <span class="text-muted-2 fs-12"><i class="bi bi-shield-check me-1"></i>Answers are guidance, not an official decision.</span>
+        <span class="text-muted-2 fs-12" data-voice-status></span>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/voice.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import pager, empty_state with context %}
+{% block title %}{{ t('admin.users') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ t('admin.users') }}</h1>
+    <p>Citizen directory. Open a profile to review profile completion, applications and document counts.</p>
+  </div>
+</div>
+
+{% include "admin/_nav.html" %}
+
+<form class="filter-bar" method="get" action="{{ url_for('admin.users') }}">
+  <div class="row g-2 align-items-end">
+    <div class="col-lg-8">
+      <label class="form-label" for="q">{{ t('common.search') }}</label>
+      <div class="search-group">
+        <i class="bi bi-search"></i>
+        <input class="form-control" id="q" name="q" value="{{ q }}" placeholder="Name or email">
+      </div>
+    </div>
+    <div class="col-lg-4 d-grid">
+      <button class="btn btn-primary" type="submit"><i class="bi bi-funnel me-1"></i>Search citizens</button>
+    </div>
+  </div>
+</form>
+
+<div class="table-wrap">
+  <table class="table-ss">
+    <thead><tr><th>Citizen</th><th>Email</th><th>Location</th><th>Profile</th><th>Joined</th><th class="text-end">{{ t('common.actions') }}</th></tr></thead>
+    <tbody>
+      {% for user in users %}
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <span class="avatar" style="width:32px;height:32px;border-radius:9px;font-size:.8rem">{{ (user.display_name or 'S')[0]|upper }}</span>
+              <span class="fw-700 text-navy">{{ user.full_name }}</span>
+            </div>
+          </td>
+          <td class="text-muted-2">{{ user.email }}</td>
+          <td class="text-muted-2">{{ (user.profile.district ~ ', ') if user.profile and user.profile.district }}{{ user.profile.state if user.profile and user.profile.state else '—' }}</td>
+          <td><span class="badge-soft {{ 'green' if user.profile and user.profile.completion_percent >= 80 else 'amber' }}">{{ user.profile.completion_percent if user.profile else 0 }}%</span></td>
+          <td class="text-muted-2">{{ user.created_at|human_date }}</td>
+          <td class="text-end"><a class="btn btn-soft-blue btn-sm" href="{{ url_for('admin.user_detail', user_id=user.id) }}">Open <i class="bi bi-arrow-right"></i></a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6">{{ empty_state('bi-people', 'No citizens found', 'Citizens appear here after they create an account.') }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{{ pager(pagination) }}
+{% endblock %}

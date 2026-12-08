@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import scheme_card, progress_bar, empty_state with context %}
+{% block title %}{{ t('nav.dashboard') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="letter-wide text-green mb-1">{{ today.strftime('%A, %d %B %Y') }}</div>
+    <h1>{{ t('dashboard.welcome') }}, {{ current_user.display_name }} 👋</h1>
+    <p>{{ t('dashboard.subtitle') }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-ghost" href="{{ url_for('chatbot.assistant') }}"><i class="bi bi-stars me-1"></i>{{ t('dashboard.ask_ai') }}</a>
+    <a class="btn btn-primary" href="{{ url_for('schemes.eligibility') }}"><i class="bi bi-clipboard-check me-1"></i>{{ t('elig.run') }}</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl">
+    <div class="stat-card">
+      <span class="icon"><i class="bi bi-bank"></i></span>
+      <div><div class="value">{{ total_schemes }}</div><div class="label">{{ t('dashboard.total_schemes') }}</div></div>
+    </div>
+  </div>
+  <div class="col-6 col-xl">
+    <div class="stat-card">
+      <span class="icon green"><i class="bi bi-check2-circle"></i></span>
+      <div><div class="value">{{ counts.counts.eligible if counts else 0 }}</div><div class="label">{{ t('dashboard.verdict_eligible') }}</div></div>
+    </div>
+  </div>
+  <div class="col-6 col-xl">
+    <div class="stat-card">
+      <span class="icon amber"><i class="bi bi-question-circle"></i></span>
+      <div><div class="value">{{ counts.counts.potentially_eligible if counts else 0 }}</div><div class="label">{{ t('dashboard.verdict_potential') }}</div></div>
+    </div>
+  </div>
+  <div class="col-6 col-xl">
+    <div class="stat-card">
+      <span class="icon navy"><i class="bi bi-kanban"></i></span>
+      <div><div class="value">{{ open_applications|length }}</div><div class="label">{{ t('dashboard.applications') }}</div></div>
+    </div>
+  </div>
+  <div class="col-6 col-xl">
+    <div class="stat-card">
+      <span class="icon"><i class="bi bi-bookmark-heart"></i></span>
+      <div><div class="value">{{ saved|length }}</div><div class="label">{{ t('dashboard.saved') }}</div></div>
+    </div>
+  </div>
+</div>
+
+{% if not has_profile %}
+<div class="alert alert-ss alert-info d-flex align-items-start gap-2 mb-4">
+  <i class="bi bi-person-plus-fill mt-1"></i>
+  <div class="flex-grow-1">
+    <strong>{{ t('dashboard.complete_profile') }}</strong>
+    <div class="fs-13">Add your state, occupation, income and household details so the eligibility agent can produce accurate verdicts.</div>
+  </div>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('auth.profile') }}">{{ t('dashboard.view_profile') }}</a>
+</div>
+{% endif %}
+
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="card-ss pad mb-3">
+      <div class="section-head">
+        <div>
+          <h2 class="fs-5">{{ t('dashboard.recommended') }}</h2>
+          <div class="sub">{{ counts.actionable if counts else 0 }} scheme(s) worth reviewing from your profile.</div>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="{{ url_for('schemes.browse') }}">{{ t('common.view_all') }}</a>
+      </div>
+      {% if recommended %}
+        <div class="row g-3">
+          {% for assessment in recommended[:3] %}
+            <div class="col-md-6">
+              {{ scheme_card(assessment.scheme, assessment=assessment, saved=assessment.scheme.id in (saved|map(attribute='scheme_id')|list)) }}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        {{ empty_state('bi-compass', t('dashboard.no_recommendations'), 'Complete your profile or browse the full library to get started.', url_for('auth.profile'), t('dashboard.view_profile')) }}
+      {% endif %}
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-7">
+        <div class="card-ss pad h-100">
+          <div class="section-head">
+            <div><h2 class="fs-6 mb-0">{{ t('dashboard.application_progress') }}</h2><div class="sub">{{ t('apps.honesty') }}</div></div>
+            <a class="btn btn-ghost btn-sm" href="{{ url_for('applications.index') }}">{{ t('common.view_all') }}</a>
+          </div>
+          {% if applications %}
+            {% for app in applications %}
+              <div class="py-2 {{ 'border-top' if not loop.first }}" style="border-color: var(--ss-line) !important">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                  <div class="min-w-0">
+                    <a class="fw-800 fs-13 text-navy text-decoration-none d-block text-truncate" href="{{ url_for('applications.detail', application_id=app.id) }}">{{ app.scheme.name }}</a>
+                    <span class="fs-12 text-muted-2">{{ app.reference_no }} · {{ app.status_label }}</span>
+                  </div>
+                  <span class="badge-soft {{ 'green' if app.status == 'approved' else ('amber' if app.is_open else 'dark') }}">{{ app.progress_percent }}%</span>
+                </div>
+                <div class="mt-2">{{ progress_bar(app.progress_percent, app.scheme.name) }}</div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="text-muted-2 fs-13 mb-2">{{ t('apps.no_apps') }}</p>
+            <a class="btn btn-soft-blue btn-sm" href="{{ url_for('applications.new') }}"><i class="bi bi-plus-lg me-1"></i>{{ t('apps.new') }}</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-md-5">
+        <div class="card-ss pad h-100">
+          <h2 class="fs-6 mb-1">{{ t('dashboard.eligibility_overview') }}</h2>
+          <p class="text-muted-2 fs-12 mb-2">Rule-based verdicts across the library.</p>
+          <div style="position:relative;height:180px">
+            <canvas id="eligibilityDonut" data-chart='{{ chart|tojson }}' aria-label="Eligibility overview chart" role="img"></canvas>
+          </div>
+          <div class="d-flex justify-content-between fs-12 mt-2">
+            <span class="text-muted-2"><i class="bi bi-circle-fill me-1" style="color:var(--ss-green);font-size:.55rem"></i>{{ t('dashboard.verdict_eligible') }} {{ chart.eligible }}</span>
+            <span class="text-muted-2"><i class="bi bi-circle-fill me-1" style="color:var(--ss-amber);font-size:.55rem"></i>{{ t('dashboard.verdict_potential') }} {{ chart.potential }}</span>
+            <span class="text-muted-2"><i class="bi bi-circle-fill me-1" style="color:#cdd6e3;font-size:.55rem"></i>{{ t('dashboard.verdict_ineligible') }} {{ chart.ineligible }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="card-ss pad mb-3" style="background: linear-gradient(160deg, #0a2540, #123a5d); color:#fff; border:0">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <span class="avatar" style="width:44px;height:44px;background:rgba(255,255,255,.14)"><i class="bi bi-stars"></i></span>
+        <div><strong class="d-block">{{ t('dashboard.ask_ai') }}</strong><span class="fs-12" style="color:rgba(255,255,255,.6)">{{ t('dashboard.ask_ai_sub') }}</span></div>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-light btn-sm fw-800" href="{{ url_for('chatbot.assistant') }}">Open assistant</a>
+        <a class="btn btn-sm" style="background:rgba(255,255,255,.12);color:#fff" href="{{ url_for('chatbot.assistant') }}"><i class="bi bi-mic me-1"></i>Voice</a>
+      </div>
+      <div class="fs-12 mt-3" style="color:rgba(255,255,255,.55)">{{ t('dashboard.voice_tip') }}</div>
+    </div>
+
+    <div class="card-ss pad mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="fs-6 mb-0">{{ t('dashboard.profile') }}</h2>
+        <span class="badge-soft {{ 'green' if (profile.completion_percent if profile else 0) >= 80 else 'amber' }}">{{ profile.completion_percent if profile else 0 }}%</span>
+      </div>
+      {{ progress_bar(profile.completion_percent if profile else 0, 'Profile completion') }}
+      <p class="text-muted-2 fs-12 mt-2 mb-2">
+        {% if profile and profile.missing_fields %}
+          Missing: {{ profile.missing_fields[:3]|map('replace', '_', ' ')|map('title')|join(', ') }}
+        {% else %}
+          Your profile has the details needed for accurate checks.
+        {% endif %}
+      </p>
+      <a class="btn btn-soft-blue btn-sm w-100" href="{{ url_for('auth.profile') }}">{{ t('dashboard.view_profile') }}</a>
+    </div>
+
+    <div class="card-ss pad">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="fs-6 mb-0">{{ t('dashboard.recent_notifications') }}</h2>
+        <a class="fs-12 fw-700" href="{{ url_for('main.notifications') }}">{{ t('common.view_all') }}</a>
+      </div>
+      {% if notifications %}
+        {% for item in notifications %}
+          <div class="notif-row {{ 'unread' if not item.is_read }}">
+            <span class="ic"><i class="bi {{ item.icon }}"></i></span>
+            <div class="min-w-0">
+              <div class="title text-truncate">{{ item.title }}</div>
+              <div class="msg">{{ item.message|truncate_words(14) }}</div>
+              <div class="time">{{ item.created_at|timeago }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted-2 fs-13 mb-0">{{ t('dashboard.no_notifications') }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}" defer></script>
+{% endblock %}

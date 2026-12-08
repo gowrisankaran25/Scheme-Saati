@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.profile') }} — {{ APP_NAME }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ t('nav.profile') }}</h1>
+    <p>Answer only what you are comfortable sharing. Missing answers are treated as unknown, never guessed.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-ghost" href="{{ url_for('auth.change_password') }}"><i class="bi bi-shield-lock me-1"></i>Password</a>
+    <a class="btn btn-primary" href="{{ url_for('schemes.eligibility') }}"><i class="bi bi-clipboard-check me-1"></i>{{ t('elig.run') }}</a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <form method="post" class="card-ss pad" novalidate>
+      {{ form.hidden_tag() }}
+
+      <div class="form-section-title"><i class="bi bi-person-vcard"></i>Identity &amp; contact</div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="{{ form.full_name.id }}">Full name</label>
+          {{ form.full_name(class="form-control" + (" is-invalid" if form.full_name.errors else "")) }}
+          {% for error in form.full_name.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="{{ form.phone.id }}">Mobile number</label>
+          {{ form.phone(class="form-control" + (" is-invalid" if form.phone.errors else ""), placeholder="9876543210", inputmode="tel") }}
+          {% for error in form.phone.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="{{ form.date_of_birth.id }}">Date of birth</label>
+          {{ form.date_of_birth(class="form-control" + (" is-invalid" if form.date_of_birth.errors else ""), type="date") }}
+          {% for error in form.date_of_birth.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="{{ form.gender.id }}">Gender</label>
+          {{ form.gender(class="form-select") }}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="{{ form.marital_status.id }}">Marital status</label>
+          {{ form.marital_status(class="form-select") }}
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title"><i class="bi bi-geo-alt"></i>Where you live</div>
+        <div class="row g-3">
+          <div class="col-md-5">
+            <label class="form-label" for="{{ form.state.id }}">State</label>
+            {{ form.state(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="{{ form.district.id }}">District</label>
+            {{ form.district(class="form-control", placeholder="Madurai") }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="{{ form.area_type.id }}">Area</label>
+            {{ form.area_type(class="form-select") }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title"><i class="bi bi-briefcase"></i>Work, income &amp; household</div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="{{ form.occupation.id }}">Main occupation</label>
+            {{ form.occupation(class="form-select") }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="{{ form.employment_sector.id }}">Employment sector</label>
+            {{ form.employment_sector(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="{{ form.annual_income.id }}">Annual household income (₹)</label>
+            {{ form.annual_income(class="form-control", placeholder="96000", inputmode="numeric") }}
+            {% for error in form.annual_income.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="{{ form.category.id }}">Social category</label>
+            {{ form.category(class="form-select") }}
+          </div>
+          <div class="col-md-2">
+            <label class="form-label" for="{{ form.family_size.id }}">Family size</label>
+            {{ form.family_size(class="form-control", placeholder="5", inputmode="numeric") }}
+            {% for error in form.family_size.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-2">
+            <label class="form-label" for="{{ form.landholding_acres.id }}">Land (acres)</label>
+            {{ form.landholding_acres(class="form-control", placeholder="1.2", inputmode="decimal") }}
+            {% for error in form.landholding_acres.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="{{ form.education_level.id }}">Highest education</label>
+            {{ form.education_level(class="form-select") }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="{{ form.is_student.id }}">Currently studying</label>
+            {{ form.is_student(class="form-select") }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title"><i class="bi bi-shield-check"></i>Support status &amp; documents</div>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label" for="{{ form.disability_percent.id }}">Certified disability (%)</label>
+            {{ form.disability_percent(class="form-control", placeholder="0", inputmode="numeric") }}
+            {% for error in form.disability_percent.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="{{ form.ration_card_type.id }}">Ration card</label>
+            {{ form.ration_card_type(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="{{ form.is_bpl.id }}">Below poverty line household</label>
+            {{ form.is_bpl(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="{{ form.has_aadhaar.id }}">Aadhaar card</label>
+            {{ form.has_aadhaar(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="{{ form.has_bank_account.id }}">Bank account</label>
+            {{ form.has_bank_account(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="{{ form.owns_pucca_house.id }}">Owns a pucca house</label>
+            {{ form.owns_pucca_house(class="form-select") }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="{{ form.is_street_vendor.id }}">Street vendor</label>
+            {{ form.is_street_vendor(class="form-select") }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="{{ form.is_artisan.id }}">Artisan</label>
+            {{ form.is_artisan(class="form-select") }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="{{ form.has_business.id }}">Small business</label>
+            {{ form.has_business(class="form-select") }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="{{ form.is_woman_head.id }}">Woman head of household</label>
+            {{ form.is_woman_head(class="form-select") }}
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <button class="btn btn-primary" type="submit"><i class="bi bi-check2 me-1"></i>Save profile</button>
+        <a class="btn btn-ghost" href="{{ url_for('main.dashboard') }}">{{ t('common.cancel') }}</a>
+      </div>
+      <p class="text-muted-2 fs-12 mt-3 mb-0"><i class="bi bi-lock me-1"></i>Your answers are used only to match schemes and are never sold or shared.</p>
+    </form>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card-ss pad mb-3">
+      <div class="d-flex align-items-center gap-3">
+        <div style="width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--ss-green) {{ profile.completion_percent }}%, #e8eef8 0);display:grid;place-items:center;flex:none">
+          <div style="width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;color:var(--ss-navy);font-size:1.05rem">{{ profile.completion_percent }}%</div>
+        </div>
+        <div>
+          <strong class="d-block">{{ t('dashboard.profile') }}</strong>
+          <span class="text-muted-2 fs-13">{{ profile.missing_fields|length }} field(s) still unknown</span>
+        </div>
+      </div>
+      {% if profile.missing_fields %}
+        <hr class="my-3">
+        <div class="fs-12 text-muted-2 mb-2 fw-700 text-uppercase letter-wide">Improves accuracy</div>
+        <div class="d-flex flex-wrap gap-1">
+          {% for field in profile.missing_fields[:8] %}
+            <span class="chip">{{ field.replace('_', ' ')|title }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="card-ss pad mb-3">
+      <div class="form-section-title"><i class="bi bi-lightbulb"></i>Why we ask</div>
+      <ul class="list-clean fs-13">
+        <li><i class="bi bi-check-circle-fill"></i><span>Income and family size decide most income-linked schemes.</span></li>
+        <li><i class="bi bi-check-circle-fill"></i><span>Occupation and landholding unlock farmer and artisan schemes.</span></li>
+        <li><i class="bi bi-check-circle-fill"></i><span>Category and BPL status are used only where a rule requires them.</span></li>
+        <li><i class="bi bi-check-circle-fill"></i><span>You can leave any field blank — we will ask instead of assuming.</span></li>
+      </ul>
+    </div>
+
+    <div class="card-ss pad">
+      <div class="form-section-title"><i class="bi bi-bookmark-heart"></i>Your activity</div>
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Saved schemes</span><strong>{{ saved_count }}</strong></div>
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Account email</span><strong class="text-truncate ms-2">{{ current_user.email }}</strong></div>
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Preferred language</span><strong class="text-uppercase">{{ current_user.preferred_language }}</strong></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import progress_bar, empty_state with context %}
+{% block title %}{{ t('apps.title') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ t('apps.title') }}</h1>
+    <p>{{ t('apps.subtitle') }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ url_for('applications.new') }}"><i class="bi bi-plus-lg me-1"></i>{{ t('apps.new') }}</a>
+  </div>
+</div>
+
+<div class="disclaimer-bar mb-3">
+  <i class="bi bi-shield-exclamation"></i>
+  <span>{{ t('apps.honesty') }} Scheme Saathi never submits an application and does not receive status updates from government departments.</span>
+</div>
+
+{% if applications %}
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-md-3">
+      <div class="stat-card"><span class="icon"><i class="bi bi-kanban"></i></span><div><div class="value">{{ applications|length }}</div><div class="label">Tracked applications</div></div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card"><span class="icon amber"><i class="bi bi-hourglass-split"></i></span><div><div class="value">{{ open_count }}</div><div class="label">Open</div></div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card"><span class="icon green"><i class="bi bi-check2-circle"></i></span><div><div class="value">{{ applications|selectattr('status', 'equalto', 'approved')|list|length }}</div><div class="label">Approved</div></div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card"><span class="icon navy"><i class="bi bi-archive"></i></span><div><div class="value">{{ applications|rejectattr('is_open')|list|length }}</div><div class="label">Closed</div></div></div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    {% for app in applications %}
+      <div class="col-lg-6">
+        <div class="card-ss pad h-100">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div class="min-w-0">
+              <span class="badge-soft {{ 'green' if app.status == 'approved' else ('red' if app.status == 'rejected' else ('amber' if app.is_open else 'dark')) }}">{{ app.status_label }}</span>
+              <h2 class="fs-6 mt-2 mb-1"><a class="text-navy text-decoration-none" href="{{ url_for('applications.detail', application_id=app.id) }}">{{ app.scheme.name }}</a></h2>
+              <div class="text-muted-2 fs-12">{{ app.reference_no }} · {{ t('apps.last_activity') }} {{ app.last_activity_at|timeago }}</div>
+            </div>
+            <span class="fs-13 fw-800 text-navy">{{ app.progress_percent }}%</span>
+          </div>
+          <div class="mt-3">{{ progress_bar(app.progress_percent, app.scheme.name) }}</div>
+          <p class="text-muted-2 fs-12 mt-2 mb-3">{{ app.status_hint }}</p>
+          <div class="d-flex gap-2">
+            <a class="btn btn-soft-blue btn-sm" href="{{ url_for('applications.detail', application_id=app.id) }}">Open timeline</a>
+            <a class="btn btn-ghost btn-sm" href="{{ url_for('schemes.detail', slug=app.scheme.slug) }}">Scheme details</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card-ss">
+    {{ empty_state(
+      'bi-kanban',
+      t('apps.no_apps'),
+      'After you submit an application on the official portal, add it here to keep notes, a timeline and document reminders in one place.',
+      url_for('applications.new'),
+      t('apps.new')
+    ) }}
+  </div>
+{% endif %}
+{% endblock %}

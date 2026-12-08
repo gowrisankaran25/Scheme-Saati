@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import scheme_card, pager, empty_state with context %}
+{% block title %}{{ t('schemes.title') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ t('schemes.title') }}</h1>
+    <p>{{ t('schemes.subtitle') }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-ghost" href="{{ url_for('chatbot.assistant') }}"><i class="bi bi-stars me-1"></i>{{ t('dashboard.ask_ai') }}</a>
+    <a class="btn btn-primary" href="{{ url_for('schemes.eligibility') }}"><i class="bi bi-clipboard-check me-1"></i>{{ t('elig.run') }}</a>
+  </div>
+</div>
+
+<form class="filter-bar" method="get" action="{{ url_for('schemes.browse') }}" role="search">
+  <div class="row g-2 align-items-end">
+    <div class="col-lg-4">
+      <label class="form-label" for="q">{{ t('common.search') }}</label>
+      <div class="search-group">
+        <i class="bi bi-search"></i>
+        <input class="form-control" id="q" name="q" value="{{ query }}" placeholder="{{ t('schemes.search_placeholder') }}" autocomplete="off" data-semantic-search>
+      </div>
+      <div class="form-text" data-semantic-results hidden></div>
+    </div>
+    <div class="col-6 col-lg-2">
+      <label class="form-label" for="category">{{ t('common.category') }}</label>
+      <select class="form-select" id="category" name="category">
+        <option value="">{{ t('schemes.all_categories') }}</option>
+        {% for slug, meta in categories.items() %}
+          <option value="{{ slug }}" {{ 'selected' if slug == selected_category }}>{{ meta.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-lg-3">
+      <label class="form-label" for="state">State</label>
+      <select class="form-select" id="state" name="state">
+        <option value="">{{ t('schemes.all_states') }}</option>
+        {% for item in states %}
+          <option value="{{ item }}" {{ 'selected' if item == selected_state }}>{{ item }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-lg-2">
+      <label class="form-label" for="level">Level</label>
+      <select class="form-select" id="level" name="level">
+        <option value="">{{ t('schemes.all_levels') }}</option>
+        <option value="central" {{ 'selected' if selected_level == 'central' }}>Central government</option>
+        <option value="state" {{ 'selected' if selected_level == 'state' }}>State government</option>
+      </select>
+    </div>
+    <div class="col-6 col-lg-1 d-grid">
+      <button class="btn btn-primary" type="submit"><i class="bi bi-funnel"></i></button>
+    </div>
+  </div>
+  {% if query or selected_category or selected_state or selected_level %}
+    <div class="d-flex align-items-center gap-2 mt-2 flex-wrap">
+      <span class="text-muted-2 fs-12 fw-700">Active filters:</span>
+      {% if query %}<span class="chip"><i class="bi bi-search"></i>{{ query }}</span>{% endif %}
+      {% if selected_category %}<span class="chip">{{ categories[selected_category].label if selected_category in categories else selected_category }}</span>{% endif %}
+      {% if selected_state %}<span class="chip"><i class="bi bi-geo-alt"></i>{{ selected_state }}</span>{% endif %}
+      {% if selected_level %}<span class="chip">{{ selected_level|title }}</span>{% endif %}
+      <a class="fs-12 fw-700" href="{{ url_for('schemes.browse') }}">Clear all</a>
+    </div>
+  {% endif %}
+</form>
+
+<div class="section-head">
+  <div>
+    <h2 class="fs-6 mb-0">{{ pagination.total }} {{ t('schemes.results') }}</h2>
+    <div class="sub">of {{ total }} active schemes · sample records with official source links</div>
+  </div>
+  <span class="badge-soft blue"><i class="bi bi-info-circle"></i> Verify every detail on the official portal</span>
+</div>
+
+{% if schemes %}
+  <div class="row g-3">
+    {% for scheme in schemes %}
+      <div class="col-md-6 col-xl-4">
+        {{ scheme_card(
+            scheme,
+            assessment=assessments.get(scheme.id),
+            saved=scheme.id in saved_ids
+        ) }}
+      </div>
+    {% endfor %}
+  </div>
+  {{ pager(pagination) }}
+{% else %}
+  <div class="card-ss">
+    {{ empty_state('bi-compass', 'No schemes matched', t('schemes.no_results'), url_for('schemes.browse'), 'Reset filters') }}
+  </div>
+{% endif %}
+{% endblock %}

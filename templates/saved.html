@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import scheme_card, empty_state with context %}
+{% block title %}{{ t('nav.saved') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ t('nav.saved') }}</h1>
+    <p>Schemes you bookmarked. Eligibility is recalculated from your current profile.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-ghost" href="{{ url_for('schemes.eligibility') }}"><i class="bi bi-clipboard-check me-1"></i>{{ t('elig.run') }}</a>
+    <a class="btn btn-primary" href="{{ url_for('schemes.browse') }}"><i class="bi bi-compass me-1"></i>{{ t('nav.schemes') }}</a>
+  </div>
+</div>
+
+{% if saved %}
+  <div class="section-head">
+    <div><h2 class="fs-6 mb-0">{{ saved|length }} saved scheme(s)</h2><div class="sub">Open a scheme to review exact rules, documents and official links.</div></div>
+  </div>
+  <div class="row g-3">
+    {% for row in saved %}
+      <div class="col-md-6 col-xl-4">
+        {{ scheme_card(row.scheme, assessment=assessments.get(row.scheme.id), saved=true) }}
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card-ss">
+    {{ empty_state(
+      'bi-bookmark-heart',
+      'No saved schemes yet',
+      'Tap the bookmark icon on any scheme to keep it here for later.',
+      url_for('schemes.browse'),
+      'Browse schemes'
+    ) }}
+  </div>
+{% endif %}
+{% endblock %}

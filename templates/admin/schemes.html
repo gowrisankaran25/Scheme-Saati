@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import pager with context %}
+{% block title %}{{ t('admin.schemes') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ t('admin.schemes') }}</h1>
+    <p>Maintain the scheme library. New records start as sample data until an administrator verifies them.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ url_for('admin.new_scheme') }}"><i class="bi bi-plus-lg me-1"></i>{{ t('admin.new_scheme') }}</a>
+  </div>
+</div>
+
+{% include "admin/_nav.html" %}
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><span class="icon navy"><i class="bi bi-bank"></i></span><div><div class="value">{{ counts.total }}</div><div class="label">All schemes</div></div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><span class="icon green"><i class="bi bi-check2-circle"></i></span><div><div class="value">{{ counts.active }}</div><div class="label">Active</div></div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><span class="icon green"><i class="bi bi-patch-check"></i></span><div><div class="value">{{ counts.verified }}</div><div class="label">Verified</div></div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><span class="icon amber"><i class="bi bi-info-circle"></i></span><div><div class="value">{{ counts.sample }}</div><div class="label">Sample data</div></div></div>
+  </div>
+</div>
+
+<form class="filter-bar" method="get" action="{{ url_for('admin.schemes') }}">
+  <div class="row g-2 align-items-end">
+    <div class="col-lg-5">
+      <label class="form-label" for="q">{{ t('common.search') }}</label>
+      <div class="search-group">
+        <i class="bi bi-search"></i>
+        <input class="form-control" id="q" name="q" value="{{ q }}" placeholder="Name, department or slug">
+      </div>
+    </div>
+    <div class="col-6 col-lg-2">
+      <label class="form-label" for="status">{{ t('common.status') }}</label>
+      <select class="form-select" id="status" name="status">
+        <option value="">All</option>
+        <option value="active" {{ 'selected' if selected_status == 'active' }}>Active</option>
+        <option value="inactive" {{ 'selected' if selected_status == 'inactive' }}>Inactive</option>
+      </select>
+    </div>
+    <div class="col-6 col-lg-3">
+      <label class="form-label" for="data_status">Data status</label>
+      <select class="form-select" id="data_status" name="data_status">
+        <option value="">All</option>
+        <option value="verified" {{ 'selected' if selected_data_status == 'verified' }}>Verified</option>
+        <option value="sample" {{ 'selected' if selected_data_status == 'sample' }}>Sample</option>
+      </select>
+    </div>
+    <div class="col-lg-2 d-grid">
+      <button class="btn btn-primary" type="submit"><i class="bi bi-funnel me-1"></i>Filter</button>
+    </div>
+  </div>
+</form>
+
+<div class="table-wrap">
+  <table class="table-ss">
+    <thead>
+      <tr><th>Scheme</th><th>Category</th><th>Level</th><th>Status</th><th>Data</th><th class="text-end">Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for scheme in schemes %}
+        <tr>
+          <td>
+            <a class="fw-800 text-navy text-decoration-none" href="{{ url_for('schemes.detail', slug=scheme.slug) }}">{{ scheme.name }}</a>
+            <div class="text-muted-2 fs-12 text-truncate" style="max-width:320px">{{ scheme.department }}</div>
+          </td>
+          <td class="text-muted-2">{{ category_label(scheme.category) }}</td>
+          <td class="text-muted-2">{{ 'Central' if scheme.level == 'central' else scheme.state }}</td>
+          <td><span class="badge-soft {{ 'green' if scheme.status == 'active' else 'dark' }}">{{ scheme.status }}</span></td>
+          <td><span class="data-flag {{ scheme.data_status }}">{{ scheme.data_status }}</span></td>
+          <td>
+            <div class="d-flex justify-content-end gap-1">
+              <a class="btn btn-icon" style="width:32px;height:32px;border-radius:8px" href="{{ url_for('admin.edit_scheme', scheme_id=scheme.id) }}" title="{{ t('common.edit') }}"><i class="bi bi-pencil"></i></a>
+              {% if scheme.data_status == 'sample' %}
+                <form method="post" action="{{ url_for('admin.verify_scheme', scheme_id=scheme.id) }}" class="m-0">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-icon" style="width:32px;height:32px;border-radius:8px" type="submit" title="{{ t('admin.verify') }}"><i class="bi bi-patch-check" style="color:var(--ss-green)"></i></button>
+                </form>
+              {% else %}
+                <form method="post" action="{{ url_for('admin.unverify_scheme', scheme_id=scheme.id) }}" class="m-0">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-icon" style="width:32px;height:32px;border-radius:8px" type="submit" title="Mark as sample"><i class="bi bi-arrow-counterclockwise"></i></button>
+                </form>
+              {% endif %}
+              <form method="post" action="{{ url_for('admin.toggle_scheme', scheme_id=scheme.id) }}" class="m-0">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-icon" style="width:32px;height:32px;border-radius:8px" type="submit" title="{{ 'Deactivate' if scheme.status == 'active' else 'Activate' }}"><i class="bi {{ 'bi-pause' if scheme.status == 'active' else 'bi-play' }}"></i></button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="text-center text-muted-2 py-4">No schemes matched.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{{ pager(pagination) }}
+{% endblock %}

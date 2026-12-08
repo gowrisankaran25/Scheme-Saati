@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ t('apps.new') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb-ss" aria-label="Breadcrumb">
+  <a href="{{ url_for('applications.index') }}">{{ t('apps.title') }}</a>
+  <i class="bi bi-chevron-right fs-12"></i>
+  <span class="text-navy fw-700">{{ t('apps.new') }}</span>
+</nav>
+
+<div class="page-head">
+  <div>
+    <h1>{{ t('apps.new') }}</h1>
+    <p>Choose the scheme and the stage you are at. You can update this timeline whenever something changes.</p>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <form method="post" class="card-ss pad" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        <label class="form-label" for="{{ form.scheme_id.id }}">{{ t('apps.scheme') }}</label>
+        {{ form.scheme_id(class="form-select" + (" is-invalid" if form.scheme_id.errors else "")) }}
+        {% for error in form.scheme_id.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        <div class="form-text">Schemes you have saved or checked appear in this list. <a href="{{ url_for('schemes.browse') }}">Browse schemes</a></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="{{ form.status.id }}">{{ form.status.label.text }}</label>
+        {{ form.status(class="form-select" + (" is-invalid" if form.status.errors else "")) }}
+        {% for error in form.status.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="{{ form.notes.id }}">{{ t('apps.note') }} <span class="text-muted-2 fw-normal">({{ t('common.optional') }})</span></label>
+        {{ form.notes(class="form-control", placeholder=t('apps.note_placeholder')) }}
+        {% for error in form.notes.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+      </div>
+
+      <div class="disclaimer-bar mb-3">
+        <i class="bi bi-info-circle-fill"></i>
+        <span>{{ t('apps.honesty') }} The reference number shown here is a Scheme Saathi tracking code, not a government application number.</span>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" type="submit"><i class="bi bi-play-circle me-1"></i>{{ t('apps.create') }}</button>
+        <a class="btn btn-ghost" href="{{ url_for('applications.index') }}">{{ t('common.cancel') }}</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card-ss pad">
+      <h2 class="fs-6">What this does</h2>
+      <ul class="list-clean fs-13">
+        <li><i class="bi bi-check-circle-fill"></i><span>Creates a private timeline you control.</span></li>
+        <li><i class="bi bi-check-circle-fill"></i><span>Shows the document checklist for the scheme.</span></li>
+        <li><i class="bi bi-check-circle-fill"></i><span>Sends you reminders for missing documents.</span></li>
+        <li><i class="bi bi-x-circle-fill" style="color:var(--ss-red)"></i><span>Does not submit anything to a government department.</span></li>
+      </ul>
+      <p class="text-muted-2 fs-12 mb-0">The official application must be completed on the government portal or at the designated office.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

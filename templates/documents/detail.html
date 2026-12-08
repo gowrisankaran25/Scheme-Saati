@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import progress_bar with context %}
+{% block title %}{{ document.original_filename }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb-ss" aria-label="Breadcrumb">
+  <a href="{{ url_for('documents.index') }}">{{ t('docs.title') }}</a>
+  <i class="bi bi-chevron-right fs-12"></i>
+  <span class="text-navy fw-700">{{ document.original_filename }}</span>
+</nav>
+
+<div class="page-head">
+  <div>
+    <h1 class="text-break">{{ document.original_filename }}</h1>
+    <p>{{ document.doc_type_label }} · uploaded {{ document.created_at|human_datetime }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-ghost" href="{{ url_for('documents.download', document_id=document.id) }}"><i class="bi bi-download me-1"></i>{{ t('common.download') }}</a>
+    <form method="post" action="{{ url_for('documents.delete', document_id=document.id) }}" class="m-0" onsubmit="return confirm('{{ t('docs.delete_confirm') }}');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-ghost text-danger" type="submit"><i class="bi bi-trash3 me-1"></i>{{ t('common.delete') }}</button>
+    </form>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="card-ss pad mb-3">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="doc-icon {{ 'pdf' if document.mime_type == 'application/pdf' }}"><i class="bi {{ 'bi-file-earmark-pdf' if document.mime_type == 'application/pdf' else 'bi-file-earmark-image' }}"></i></span>
+          <div>
+            <strong class="d-block">{{ document.doc_type_label }}</strong>
+            <span class="text-muted-2 fs-12">{{ document.size_human }} · {{ document.mime_type or 'unknown type' }}</span>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge-soft {{ 'green' if document.status == 'extracted' else ('amber' if document.status in ['needs_review','ocr_unavailable'] else 'blue') }}">{{ document.status_label }}</span>
+          <span class="badge-soft {{ 'green' if document.is_reviewed else 'dark' }}">{{ 'Owner reviewed' if document.is_reviewed else t('docs.verified_note') }}</span>
+        </div>
+      </div>
+
+      <div class="fact-grid mt-3">
+        <div class="fact"><div class="k">Linked scheme</div><div class="v">{{ linked_scheme.name if linked_scheme else 'Not linked' }}</div></div>
+        <div class="fact"><div class="k">OCR backend</div><div class="v">{{ document.ocr_backend or '—' }}</div></div>
+        <div class="fact"><div class="k">Confidence</div><div class="v">{{ (document.confidence ~ '%') if document.confidence is not none else '—' }}</div></div>
+        <div class="fact"><div class="k">SHA-256</div><div class="v text-truncate" style="max-width:180px"><code class="fs-12">{{ (document.sha256 or '—')[:16] }}…</code></div></div>
+      </div>
+    </div>
+
+    <div class="card-ss pad mb-3">
+      <h2 class="fs-6">{{ t('docs.extracted') }}</h2>
+      {% if document.extracted_fields %}
+        <div class="row g-2 mt-1">
+          {% for key, value in document.extracted_fields.items() %}
+            <div class="col-md-6">
+              <div class="fact"><div class="k">{{ key|replace('_', ' ')|title }}</div><div class="v text-break">{{ value }}</div></div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if document.extracted_text %}
+        <div class="extract-box mt-3">{{ document.extracted_text }}</div>
+      {% elif not document.extracted_fields %}
+        <p class="text-muted-2 fs-13 mb-2">No text was extracted. This can happen when Tesseract OCR is unavailable or the file is a photo without clear text. The file is still stored securely for manual review.</p>
+      {% endif %}
+      {% if document.review_notes %}
+        <div class="disclaimer-bar mt-3">
+          <i class="bi bi-info-circle-fill"></i>
+          <span class="text-break" style="white-space: pre-wrap">{{ document.review_notes }}</span>
+        </div>
+      {% endif %}
+      <p class="text-muted-2 fs-12 mt-3 mb-0">{{ t('docs.ocr_note') }}</p>
+    </div>
+
+    <div class="card-ss pad">
+      <h2 class="fs-6">Owner review</h2>
+      <p class="text-muted-2 fs-13">Correct the document type or add a note after comparing the extract with the original. This is a personal review, not government verification.</p>
+      <form method="post" action="{{ url_for('documents.review', document_id=document.id) }}" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="{{ form.doc_type.id }}">{{ t('docs.type') }}</label>
+            {{ form.doc_type(class="form-select") }}
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="{{ form.note.id }}">{{ t('apps.note') }}</label>
+            {{ form.note(class="form-control", placeholder="e.g. Name and Aadhaar number match the original.") }}
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              {{ form.confirm_reviewed(class="form-check-input" + (" is-invalid" if form.confirm_reviewed.errors else "")) }}
+              <label class="form-check-label" for="{{ form.confirm_reviewed.id }}">{{ form.confirm_reviewed.label.text }}</label>
+              {% for error in form.confirm_reviewed.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary mt-3" type="submit"><i class="bi bi-check2 me-1"></i>Save review</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    {% if checklist %}
+    <div class="card-ss pad mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="fs-6 mb-0">{{ linked_scheme.name }}</h2>
+        <span class="badge-soft {{ 'green' if checklist.percent == 100 else 'amber' }}">{{ checklist.done }}/{{ checklist.total }}</span>
+      </div>
+      {{ progress_bar(checklist.percent, 'Checklist progress') }}
+      {% for item in checklist['items'] %}
+        <div class="checklist-item mt-2">
+          <span class="mark {{ 'done' if item.matched_document }}"><i class="bi {{ 'bi-check-lg' if item.matched_document else 'bi-dash' }}"></i></span>
+          <div class="flex-grow-1">
+            <div class="fs-13 fw-700">{{ item.name }}{% if item.mandatory %} <span class="text-danger">*</span>{% endif %}</div>
+            <div class="text-muted-2 fs-12">{{ item.description or 'Required document' }}</div>
+          </div>
+        </div>
+      {% endfor %}
+      <a class="btn btn-soft-blue btn-sm w-100 mt-3" href="{{ url_for('schemes.detail', slug=linked_scheme.slug) }}">Open scheme</a>
+    </div>
+    {% endif %}
+
+    <div class="card-ss pad">
+      <h2 class="fs-6">Privacy and retention</h2>
+      <ul class="list-clean fs-13">
+        <li><i class="bi bi-lock-fill"></i><span>Files live in a per-user folder and are served only to your signed-in account.</span></li>
+        <li><i class="bi bi-shield-check"></i><span>Type and size are validated, and the file signature is checked against the extension.</span></li>
+        <li><i class="bi bi-trash3-fill"></i><span>Deleting a document removes the file from storage immediately.</span></li>
+      </ul>
+      <a class="btn btn-ghost btn-sm w-100 mt-1" href="{{ url_for('documents.index') }}">{{ t('common.back') }}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import scheme_card, progress_bar, empty_state with context %}
+{% block title %}{{ t('elig.title') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ t('elig.title') }}</h1>
+    <p>{{ t('elig.subtitle') }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-ghost" href="{{ url_for('auth.profile') }}"><i class="bi bi-pencil-square me-1"></i>{{ t('elig.update_profile') }}</a>
+    {% if not needs_profile %}
+    <form method="post" class="m-0">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-primary" type="submit"><i class="bi bi-arrow-repeat me-1"></i>{{ t('elig.run') }}</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+{% if needs_profile %}
+  <div class="card-ss">
+    {{ empty_state(
+      'bi-person-vcard',
+      t('elig.no_profile'),
+      'Add your state, age, occupation and household income. The checker asks for missing facts instead of guessing, so a few answers go a long way.',
+      url_for('auth.profile'),
+      t('elig.update_profile')
+    ) }}
+  </div>
+{% else %}
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3">
+      <div class="stat-card"><span class="icon"><i class="bi bi-bank"></i></span><div><div class="value">{{ counts.total }}</div><div class="label">{{ t('elig.total_checked') }}</div></div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card"><span class="icon green"><i class="bi bi-check2-circle"></i></span><div><div class="value">{{ counts.counts.eligible }}</div><div class="label">{{ t('dashboard.verdict_eligible') }}</div></div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card"><span class="icon amber"><i class="bi bi-question-circle"></i></span><div><div class="value">{{ counts.counts.potentially_eligible }}</div><div class="label">{{ t('dashboard.verdict_potential') }}</div></div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card"><span class="icon navy"><i class="bi bi-dash-circle"></i></span><div><div class="value">{{ counts.counts.ineligible }}</div><div class="label">{{ t('dashboard.verdict_ineligible') }}</div></div></div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-xl-8">
+      <div class="d-flex flex-wrap gap-1 mb-3" role="tablist" aria-label="Verdict filter">
+        <a class="btn btn-sm {{ 'btn-primary' if not selected_verdict else 'btn-ghost' }}" href="{{ url_for('schemes.eligibility') }}">All {{ counts.total }}</a>
+        {% for key, meta in verdicts.items() %}
+          <a class="btn btn-sm {{ 'btn-primary' if selected_verdict == key else 'btn-ghost' }}" href="{{ url_for('schemes.eligibility', verdict=key) }}">
+            {{ meta.label }}
+            <span class="badge-soft ms-1 {{ 'green' if key == 'eligible' else ('amber' if key == 'potentially_eligible' else 'dark') }}">{{ counts.counts[key] }}</span>
+          </a>
+        {% endfor %}
+      </div>
+
+      {% if assessments %}
+        <div class="row g-3">
+          {% for assessment in assessments %}
+            <div class="col-md-6">{{ scheme_card(assessment.scheme, assessment=assessment) }}</div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="card-ss">{{ empty_state('bi-clipboard-x', 'Nothing in this group', 'Try a different verdict filter or update your profile to refresh the assessment.', url_for('schemes.eligibility'), 'Show all schemes') }}</div>
+      {% endif %}
+
+      <div class="disclaimer-bar mt-3">
+        <i class="bi bi-info-circle-fill"></i>
+        <span>{{ t('elig.disclaimer') }}<br>Verdicts use the sample eligibility rules stored in this prototype and are not a government decision.</span>
+      </div>
+    </div>
+
+    <div class="col-xl-4">
+      <div class="card-ss pad mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="fs-6 mb-0">{{ t('elig.profile_used') }}</h2>
+          <span class="badge-soft {{ 'green' if profile.completion_percent >= 80 else 'amber' }}">{{ profile.completion_percent }}%</span>
+        </div>
+        {{ progress_bar(profile.completion_percent, 'Profile completion') }}
+        <div class="d-flex justify-content-between fs-13 py-1 mt-2"><span class="text-muted-2">Location</span><strong>{{ profile.district ~ ', ' if profile.district }}{{ profile.state or 'Not set' }}</strong></div>
+        <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Age</span><strong>{{ profile.age or 'Not set' }}</strong></div>
+        <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Occupation</span><strong>{{ (profile.occupation or 'not set')|replace('_', ' ')|title }}</strong></div>
+        <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Annual income</span><strong>{{ profile.annual_income|inr(compact=true) if profile.annual_income else 'Not set' }}</strong></div>
+        <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Category</span><strong>{{ (profile.category or 'not set')|upper }}</strong></div>
+      </div>
+
+      {% if missing %}
+      <div class="card-ss pad mb-3">
+        <h2 class="fs-6">{{ t('elig.missing') }}</h2>
+        <p class="text-muted-2 fs-13">Answer these to turn “needs info” verdicts into a clear result.</p>
+        {% for item in missing[:8] %}
+          <div class="checklist-item">
+            <span class="mark"><i class="bi bi-question-lg"></i></span>
+            <div class="flex-grow-1">
+              <div class="fs-13 fw-700">{{ item.label }}</div>
+              <div class="text-muted-2 fs-12">{{ item.count }} scheme(s) need this · {{ item.question }}</div>
+            </div>
+          </div>
+        {% endfor %}
+        <a class="btn btn-soft-blue btn-sm w-100 mt-2" href="{{ url_for('auth.profile') }}">{{ t('elig.update_profile') }}</a>
+      </div>
+      {% endif %}
+
+      <div class="card-ss pad">
+        <h2 class="fs-6">{{ t('elig.next_steps') }}</h2>
+        <ul class="list-clean fs-13">
+          <li><i class="bi bi-1-circle-fill"></i><span>Review the eligible schemes and open each official portal from the detail page.</span></li>
+          <li><i class="bi bi-2-circle-fill"></i><span>Upload the required documents to your private document centre.</span></li>
+          <li><i class="bi bi-3-circle-fill"></i><span>Start tracking an application after you submit it on the government portal.</span></li>
+          <li><i class="bi bi-4-circle-fill"></i><span>Ask the AI assistant to explain any rule you do not understand.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import progress_bar, empty_state with context %}
+{% block title %}{{ t('docs.title') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ t('docs.title') }}</h1>
+    <p>{{ t('docs.subtitle') }}</p>
+  </div>
+  <div class="actions">
+    <span class="badge-soft {{ 'green' if ocr.available else 'amber' }}">
+      <i class="bi {{ 'bi-cpu' if ocr.available else 'bi-eye' }}"></i>
+      {{ 'OCR ready' if ocr.available else 'Manual review mode' }}
+    </span>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="card-ss pad mb-3">
+      <div class="section-head">
+        <div>
+          <h2 class="fs-6 mb-0">{{ t('docs.upload_title') }}</h2>
+          <div class="sub">PDF, JPG, PNG or WEBP up to the configured size limit. Files are private to your account.</div>
+        </div>
+        <span class="badge-soft blue">{{ documents|length }} / {{ quota }} files</span>
+      </div>
+
+      <form method="post" action="{{ url_for('documents.upload') }}" enctype="multipart/form-data" novalidate data-upload-form>
+        {{ form.hidden_tag() }}
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="{{ form.doc_type.id }}">{{ t('docs.type') }}</label>
+            {{ form.doc_type(class="form-select" + (" is-invalid" if form.doc_type.errors else "")) }}
+            {% for error in form.doc_type.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="{{ form.scheme_id.id }}">{{ t('docs.linked_scheme') }}</label>
+            {{ form.scheme_id(class="form-select") }}
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="{{ form.file.id }}">File</label>
+            <label class="dropzone d-block" data-dropzone for="{{ form.file.id }}">
+              <i class="bi bi-cloud-arrow-up d-block mb-1"></i>
+              <strong class="d-block fs-13" data-dropzone-label>Drop a PDF or image here, or click to choose</strong>
+              <span class="text-muted-2 fs-12">Aadhaar, income certificate, land record, marksheet and more</span>
+              {{ form.file(class="d-none", data_dropzone_input="", accept=".pdf,.png,.jpg,.jpeg,.webp") }}
+            </label>
+            {% for error in form.file.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              {{ form.consent(class="form-check-input" + (" is-invalid" if form.consent.errors else "")) }}
+              <label class="form-check-label" for="{{ form.consent.id }}">{{ t('docs.consent') }}</label>
+              {% for error in form.consent.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+            <p class="text-muted-2 fs-12 mt-1 mb-0"><i class="bi bi-lock me-1"></i>{{ t('docs.consent_text') }}</p>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <button class="btn btn-primary" type="submit" {{ 'disabled' if documents|length >= quota }}><i class="bi bi-upload me-1"></i>{{ t('docs.upload') }}</button>
+          <span class="text-muted-2 fs-12 align-self-center">{{ t('docs.ocr_note') }}</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-ss pad">
+      <div class="section-head">
+        <div><h2 class="fs-6 mb-0">{{ t('docs.my_docs') }}</h2><div class="sub">Only you can see or download these files.</div></div>
+      </div>
+      {% if documents %}
+        {% for doc in documents %}
+          <div class="doc-row">
+            <span class="doc-icon {{ 'pdf' if doc.mime_type == 'application/pdf' }}"><i class="bi {{ 'bi-file-earmark-pdf' if doc.mime_type == 'application/pdf' else 'bi-file-earmark-image' }}"></i></span>
+            <div class="flex-grow-1 min-w-0">
+              <a class="fw-800 fs-13 text-navy text-decoration-none d-block text-truncate" href="{{ url_for('documents.detail', document_id=doc.id) }}">{{ doc.original_filename }}</a>
+              <div class="text-muted-2 fs-12">
+                {{ doc.doc_type_label }} · {{ doc.size_human }} · {{ doc.created_at|timeago }}
+                {% if doc.scheme %} · linked to {{ doc.scheme.name }}{% endif %}
+              </div>
+            </div>
+            <span class="badge-soft {{ 'green' if doc.status == 'extracted' else ('amber' if doc.status in ['needs_review','ocr_unavailable'] else 'blue') }}">{{ doc.status_label }}</span>
+            <a class="btn btn-icon" href="{{ url_for('documents.detail', document_id=doc.id) }}" aria-label="Open {{ doc.original_filename }}"><i class="bi bi-chevron-right"></i></a>
+          </div>
+        {% endfor %}
+      {% else %}
+        {{ empty_state('bi-folder2-open', t('docs.no_docs'), 'Upload a document above, or start with your eligibility check and we will tell you what is needed.') }}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="card-ss pad mb-3">
+      <h2 class="fs-6">Checklists for saved schemes</h2>
+      {% if checklists %}
+        {% for item in checklists %}
+          <div class="py-2 {{ 'border-top' if not loop.first }}" style="border-color: var(--ss-line) !important">
+            <div class="d-flex justify-content-between align-items-center gap-2">
+              <a class="fs-13 fw-800 text-navy text-decoration-none text-truncate" href="{{ url_for('schemes.detail', slug=item.scheme.slug) }}">{{ item.scheme.name }}</a>
+              <span class="badge-soft {{ 'green' if item.progress.percent == 100 else 'amber' }}">{{ item.progress.done }}/{{ item.progress.total }}</span>
+            </div>
+            <div class="mt-2">{{ progress_bar(item.progress.percent, item.scheme.name) }}</div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted-2 fs-13 mb-2">Save a scheme to see its document checklist here.</p>
+        <a class="btn btn-soft-blue btn-sm" href="{{ url_for('schemes.browse') }}">{{ t('nav.schemes') }}</a>
+      {% endif %}
+    </div>
+
+    <div class="card-ss pad">
+      <h2 class="fs-6">How processing works</h2>
+      <ul class="list-clean fs-13">
+        <li><i class="bi bi-1-circle-fill"></i><span>Files are stored privately under your account with a sanitised name.</span></li>
+        <li><i class="bi bi-2-circle-fill"></i><span>Text is extracted locally where possible (PDF text layer or Tesseract OCR).</span></li>
+        <li><i class="bi bi-3-circle-fill"></i><span>Extracted fields are advisory. Compare them with the original document.</span></li>
+        <li><i class="bi bi-4-circle-fill"></i><span>Nothing is sent for official government verification.</span></li>
+      </ul>
+      <div class="disclaimer-bar mt-2">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span>{{ ocr.message }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

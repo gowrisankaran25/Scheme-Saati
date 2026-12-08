@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.title') }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="letter-wide text-green mb-1">Administrator</div>
+    <h1>{{ t('admin.title') }}</h1>
+    <p>Operational overview of the scheme library, citizens and data quality.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-ghost" href="{{ url_for('admin.freshness') }}"><i class="bi bi-clock-history me-1"></i>{{ t('admin.freshness') }}</a>
+    <a class="btn btn-primary" href="{{ url_for('admin.new_scheme') }}"><i class="bi bi-plus-lg me-1"></i>{{ t('admin.new_scheme') }}</a>
+  </div>
+</div>
+
+{% include "admin/_nav.html" %}
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-xl">
+    <div class="stat-card"><span class="icon"><i class="bi bi-people"></i></span><div><div class="value">{{ data.totals.users }}</div><div class="label">{{ t('admin.total_users') }}</div></div></div>
+  </div>
+  <div class="col-6 col-xl">
+    <div class="stat-card"><span class="icon navy"><i class="bi bi-bank"></i></span><div><div class="value">{{ data.totals.active_schemes }}</div><div class="label">{{ t('admin.total_schemes') }}</div></div></div>
+  </div>
+  <div class="col-6 col-xl">
+    <div class="stat-card"><span class="icon amber"><i class="bi bi-clipboard-check"></i></span><div><div class="value">{{ data.totals.checks_30d }}</div><div class="label">{{ t('admin.last_30_days') }}</div></div></div>
+  </div>
+  <div class="col-6 col-xl">
+    <div class="stat-card"><span class="icon green"><i class="bi bi-patch-check"></i></span><div><div class="value">{{ data.totals.verified_schemes }}</div><div class="label">{{ t('admin.verified_schemes') }}</div></div></div>
+  </div>
+  <div class="col-6 col-xl">
+    <div class="stat-card"><span class="icon navy"><i class="bi bi-kanban"></i></span><div><div class="value">{{ data.totals.applications }}</div><div class="label">{{ t('admin.total_applications') }}</div></div></div>
+  </div>
+</div>
+
+{% if sample_count %}
+<div class="disclaimer-bar mb-3">
+  <i class="bi bi-exclamation-triangle-fill"></i>
+  <span><strong>{{ sample_count }} scheme(s) are still marked as sample data.</strong> Review them against the official source and mark them verified only when the details and links have been checked.</span>
+</div>
+{% endif %}
+
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="card-ss pad mb-3">
+      <div class="section-head">
+        <div><h2 class="fs-6 mb-0">Activity, last 6 months</h2><div class="sub">New citizens, eligibility checks and applications.</div></div>
+      </div>
+      <div style="position:relative;height:280px">
+        <canvas id="adminActivityChart" data-chart='{{ data.timeseries|tojson }}' role="img" aria-label="Activity over the last six months"></canvas>
+      </div>
+    </div>
+
+    <div class="card-ss pad mb-3">
+      <div class="section-head">
+        <div><h2 class="fs-6 mb-0">{{ t('admin.top_schemes') }}</h2><div class="sub">By page views and saves.</div></div>
+        <a class="fs-12 fw-700" href="{{ url_for('admin.analytics_view') }}">{{ t('common.view_all') }}</a>
+      </div>
+      <div class="table-wrap">
+        <table class="table-ss">
+          <thead><tr><th>Scheme</th><th>Category</th><th class="text-end">Views</th><th class="text-end">Saves</th><th>Data</th></tr></thead>
+          <tbody>
+            {% for item in top_schemes %}
+              <tr>
+                <td class="fw-700 text-navy">{{ item.name }}</td>
+                <td class="text-muted-2">{{ category_label(item.category) }}</td>
+                <td class="text-end">{{ item.views }}</td>
+                <td class="text-end">{{ item.saves }}</td>
+                <td><span class="data-flag {{ item.data_status }}">{{ item.data_status }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card-ss pad h-100">
+          <h2 class="fs-6">Eligibility verdicts, 30 days</h2>
+          <div style="position:relative;height:220px">
+            <canvas id="adminVerdictChart" data-chart='{{ data.verdicts|tojson }}' role="img" aria-label="Eligibility verdict distribution"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card-ss pad h-100">
+          <h2 class="fs-6">Schemes by category</h2>
+          <div style="position:relative;height:220px">
+            <canvas id="adminCategoryChart" data-chart='{{ data.by_category|tojson }}' role="img" aria-label="Schemes by category"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="card-ss pad mb-3">
+      <h2 class="fs-6">{{ t('admin.system_health') }}</h2>
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Database</span><span class="badge-soft green">{{ health.database }}</span></div>
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">LLM</span><span class="badge-soft {{ 'green' if health.llm == 'configured' else 'blue' }}">{{ health.llm }}</span></div>
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">OCR</span><span class="badge-soft {{ 'green' if 'ready' in health.ocr else 'amber' }}">{{ health.ocr }}</span></div>
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Active schemes</span><strong>{{ health.schemes_active }}</strong></div>
+      <div class="d-flex justify-content-between fs-13 py-1"><span class="text-muted-2">Stale verified records</span><strong class="{{ 'text-danger' if stale_count else '' }}">{{ stale_count }}</strong></div>
+    </div>
+
+    <div class="card-ss pad mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="fs-6 mb-0">{{ t('admin.recent_signups') }}</h2>
+        <a class="fs-12 fw-700" href="{{ url_for('admin.users') }}">{{ t('common.view_all') }}</a>
+      </div>
+      {% for user in recent_users %}
+        <div class="d-flex align-items-center gap-2 py-2 {{ 'border-top' if not loop.first }}" style="border-color: var(--ss-line) !important">
+          <span class="avatar" style="width:32px;height:32px;border-radius:9px;font-size:.8rem">{{ (user.display_name or 'S')[0]|upper }}</span>
+          <div class="min-w-0 flex-grow-1">
+            <a class="d-block fs-13 fw-700 text-navy text-decoration-none text-truncate" href="{{ url_for('admin.user_detail', user_id=user.id) }}">{{ user.full_name }}</a>
+            <span class="text-muted-2 fs-12">{{ user.created_at|timeago }}</span>
+          </div>
+          <i class="bi bi-chevron-right text-muted-2 fs-12"></i>
+        </div>
+      {% else %}
+        <p class="text-muted-2 fs-13 mb-0">No citizen accounts yet.</p>
+      {% endfor %}
+    </div>
+
+    <div class="card-ss pad">
+      <h2 class="fs-6">Data freshness alerts</h2>
+      {% for item in freshness %}
+        <div class="d-flex justify-content-between align-items-start gap-2 py-2 {{ 'border-top' if not loop.first }}" style="border-color: var(--ss-line) !important">
+          <div class="min-w-0">
+            <span class="d-block fs-13 fw-700 text-navy text-truncate">{{ item.name }}</span>
+            <span class="text-muted-2 fs-12">{{ item.source_name }}</span>
+          </div>
+          <span class="data-flag {{ item.data_status }}">{{ item.data_status }}</span>
+        </div>
+      {% endfor %}
+      <a class="btn btn-soft-blue btn-sm w-100 mt-2" href="{{ url_for('admin.freshness') }}">{{ t('admin.freshness') }}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}" defer></script>
+{% endblock %}

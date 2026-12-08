@@ -1,0 +1,98 @@
+{# Reusable presentation macros #}
+
+{% macro data_flag(scheme, compact=false) -%}
+  {% if scheme.data_status == 'verified' %}
+    <span class="data-flag verified" title="Reviewed by an administrator against the official source"><i class="bi bi-patch-check-fill"></i>{% if not compact %} Verified{% endif %}</span>
+  {% else %}
+    <span class="data-flag sample" title="Curated sample data. Verify on the official portal."><i class="bi bi-info-circle"></i>{% if not compact %} Sample data{% endif %}</span>
+  {% endif %}
+{%- endmacro %}
+
+{% macro verdict_badge(assessment, short=true) -%}
+  {% if assessment %}
+    {% set v = assessment.verdict %}
+    <span class="verdict-pill {{ v }}">
+      <i class="bi {{ 'bi-check-circle-fill' if v == 'eligible' else ('bi-question-circle-fill' if v == 'potentially_eligible' else 'bi-dash-circle') }}"></i>
+      {{ assessment.meta.short if short else assessment.meta.label }}
+    </span>
+  {% endif %}
+{%- endmacro %}
+
+{% macro scheme_card(scheme, assessment=None, saved=false, show_save=true) -%}
+<article class="scheme-card">
+  <div class="top-row">
+    <span class="cat-icon" aria-hidden="true"><i class="bi {{ category_icon(scheme.category) }}"></i></span>
+    <div class="d-flex flex-column align-items-end gap-1">
+      {{ data_flag(scheme) }}
+      {{ verdict_badge(assessment) }}
+    </div>
+  </div>
+  <h3><a href="{{ url_for('schemes.detail', slug=scheme.slug) }}">{{ scheme.display_name }}</a></h3>
+  <p class="desc">{{ scheme.short_description }}</p>
+  <div class="meta">
+    <span class="chip"><i class="bi bi-building"></i>{{ category_label(scheme.category) }}</span>
+    <span class="chip"><i class="bi bi-geo-alt"></i>{{ scheme.location_label }}</span>
+    {% if assessment and assessment.is_actionable %}
+      <span class="chip"><i class="bi bi-bullseye"></i>{{ assessment.score }}% match</span>
+    {% endif %}
+  </div>
+  <div class="footer-row">
+    <a class="small text-decoration-none" href="{{ url_for('schemes.detail', slug=scheme.slug) }}">
+      {{ t('common.view_details') }} <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+    {% if show_save %}
+      <form method="post" action="{{ url_for('schemes.toggle_save', slug=scheme.slug) }}" class="m-0">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="save-btn {{ 'saved' if saved }}" type="submit" title="{{ t('schemes.remove') if saved else t('schemes.save') }}" aria-label="{{ t('schemes.remove') if saved else t('schemes.save') }}">
+          <i class="bi {{ 'bi-bookmark-fill' if saved else 'bi-bookmark' }}"></i>
+        </button>
+      </form>
+    {% endif %}
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro pager(pagination) -%}
+  {% if pagination and pagination.pages > 1 %}
+    <nav class="pagination-ss" aria-label="Pagination">
+      {% set args = request.args.to_dict() %}
+      {% set _ = args.pop('page', None) %}
+      {% if pagination.has_prev %}
+        <a href="{{ url_for(request.endpoint, page=pagination.prev_num, **args) }}" aria-label="{{ t('common.back') }}"><i class="bi bi-chevron-left"></i></a>
+      {% else %}
+        <span class="disabled"><i class="bi bi-chevron-left"></i></span>
+      {% endif %}
+      {% for p in pagination.iter_pages(left_edge=1, left_current=1, right_current=2, right_edge=1) %}
+        {% if p %}
+          {% if p == pagination.page %}
+            <span class="active" aria-current="page">{{ p }}</span>
+          {% else %}
+            <a href="{{ url_for(request.endpoint, page=p, **args) }}">{{ p }}</a>
+          {% endif %}
+        {% else %}
+          <span class="disabled">…</span>
+        {% endif %}
+      {% endfor %}
+      {% if pagination.has_next %}
+        <a href="{{ url_for(request.endpoint, page=pagination.next_num, **args) }}" aria-label="{{ t('common.next') }}"><i class="bi bi-chevron-right"></i></a>
+      {% else %}
+        <span class="disabled"><i class="bi bi-chevron-right"></i></span>
+      {% endif %}
+    </nav>
+  {% endif %}
+{%- endmacro %}
+
+{% macro progress_bar(percent, label='') -%}
+  <div class="progress-ss" role="progressbar" aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ label or 'Progress' }}">
+    <span style="width: {{ percent }}%"></span>
+  </div>
+{%- endmacro %}
+
+{% macro empty_state(icon, title, message, href=None, action=None) -%}
+  <div class="empty-state">
+    <i class="bi {{ icon }}"></i>
+    <h4>{{ title }}</h4>
+    <p>{{ message }}</p>
+    {% if href and action %}<a class="btn btn-primary btn-sm" href="{{ href }}">{{ action }}</a>{% endif %}
+  </div>
+{%- endmacro %}

@@ -1,0 +1,27 @@
+# --- Core web stack ---------------------------------------------------------
+Flask>=3.0,<4.0
+Flask-SQLAlchemy>=3.1,<4.0
+Flask-Login>=0.6,<1.0
+Flask-WTF>=1.2,<2.0
+SQLAlchemy>=2.0,<3.0
+WTForms>=3.1,<4.0
+email-validator>=2.1
+python-dotenv>=1.0
+
+# --- Document processing ----------------------------------------------------
+Pillow>=10.0
+PyMuPDF>=1.24
+
+# --- AI / integrations -------------------------------------------------------
+requests>=2.31
+
+# --- Testing ----------------------------------------------------------------
+pytest>=8.0
+
+# --- Production (install on the server) --------------------------------------
+# gunicorn>=21.2          ; WSGI server (Linux/macOS)
+# psycopg[binary]>=3.1    ; PostgreSQL driver
+# Flask-Limiter>=3.5      ; distributed rate limiting (Redis)
+# pytesseract>=0.3.10     ; OCR - also requires the Tesseract binary
+# langgraph>=0.2          ; optional: use the real LangGraph runtime
+# langchain-core>=0.3     ; optional: LangChain prompt/message helpers

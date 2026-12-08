@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import progress_bar with context %}
+{% block title %}{{ application.reference_no }} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb-ss" aria-label="Breadcrumb">
+  <a href="{{ url_for('applications.index') }}">{{ t('apps.title') }}</a>
+  <i class="bi bi-chevron-right fs-12"></i>
+  <span class="text-navy fw-700">{{ application.reference_no }}</span>
+</nav>
+
+<div class="page-head">
+  <div>
+    <h1>{{ application.scheme.name }}</h1>
+    <p>{{ application.reference_no }} · {{ t('apps.last_activity') }} {{ application.last_activity_at|timeago }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-ghost" href="{{ url_for('schemes.detail', slug=application.scheme.slug) }}"><i class="bi bi-info-circle me-1"></i>Scheme details</a>
+    <a class="btn btn-ghost" href="{{ application.scheme.official_url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right me-1"></i>Official portal</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="card-ss pad mb-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <div style="width:76px;height:76px;border-radius:20px;background:var(--ss-blue-soft);display:grid;place-items:center;flex:none">
+            <span class="fs-4 fw-800 text-navy" style="letter-spacing:-.03em">{{ application.progress_percent }}%</span>
+          </div>
+          <div>
+            <span class="badge-soft {{ 'green' if application.status == 'approved' else ('red' if application.status == 'rejected' else ('amber' if application.is_open else 'dark')) }}">{{ application.status_label }}</span>
+            <div class="fw-800 mt-2">{{ application.status_hint }}</div>
+            <div class="text-muted-2 fs-12">Recorded by you. Not an official government status.</div>
+          </div>
+        </div>
+        <div class="text-end">
+          <div class="text-muted-2 fs-12">{{ t('apps.progress') }}</div>
+          <div class="fw-800 fs-5 text-navy">{{ application.progress_percent }}%</div>
+        </div>
+      </div>
+      <div class="mt-3">{{ progress_bar(application.progress_percent, 'Application progress') }}</div>
+      {% if application.notes %}
+        <div class="disclaimer-bar mt-3">
+          <i class="bi bi-sticky"></i>
+          <span class="text-break" style="white-space: pre-wrap">{{ application.notes }}</span>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card-ss pad h-100">
+          <h2 class="fs-6">{{ t('apps.update') }}</h2>
+          {% if application.is_open %}
+          <form method="post" action="{{ url_for('applications.update', application_id=application.id) }}" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+              <label class="form-label" for="{{ form.status.id }}">{{ form.status.label.text }}</label>
+              {{ form.status(class="form-select" + (" is-invalid" if form.status.errors else "")) }}
+              {% for error in form.status.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="{{ form.note.id }}">{{ t('apps.note') }}</label>
+              {{ form.note(class="form-control", placeholder=t('apps.note_placeholder')) }}
+              {% for error in form.note.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+            <button class="btn btn-primary w-100" type="submit"><i class="bi bi-check2 me-1"></i>{{ form.submit.label.text }}</button>
+          </form>
+          {% else %}
+            <p class="text-muted-2 fs-13">This application is closed. Create a new tracking entry if you reapply.</p>
+            <a class="btn btn-soft-blue btn-sm" href="{{ url_for('applications.new') }}">{{ t('apps.new') }}</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card-ss pad h-100">
+          <h2 class="fs-6">{{ t('apps.timeline') }}</h2>
+          {% if application.history %}
+            <div class="timeline-mini mt-2">
+              {% for event in application.history %}
+                <div class="item">
+                  <span class="dot {{ 'green' if event.status == 'approved' else ('red' if event.status == 'rejected' else ('amber' if event.status in ['documents_pending','under_review'] else '')) }}"></span>
+                  <strong class="d-block fs-13">{{ event.status_label }}</strong>
+                  <span class="text-muted-2 fs-12">{{ event.created_at|human_datetime }} · {{ event.changed_by.display_name if event.changed_by else 'Citizen' }}</span>
+                  {% if event.note %}<div class="text-muted-2 fs-12 mt-1 text-break">{{ event.note }}</div>{% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="text-muted-2 fs-13 mb-0">No timeline entries yet.</p>
+          {% endif %}
+          {% if application.is_open %}
+            <form method="post" action="{{ url_for('applications.withdraw', application_id=application.id) }}" class="mt-3" onsubmit="return confirm('Close this application as withdrawn?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="btn btn-ghost btn-sm text-danger w-100" type="submit"><i class="bi bi-x-circle me-1"></i>Withdraw tracking</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    {% if checklist %}
+    <div class="card-ss pad mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="fs-6 mb-0">Document checklist</h2>
+        <span class="badge-soft {{ 'green' if checklist.percent == 100 else 'amber' }}">{{ checklist.done }}/{{ checklist.total }}</span>
+      </div>
+      {{ progress_bar(checklist.percent, 'Checklist progress') }}
+      {% for item in checklist['items'] %}
+        <div class="checklist-item mt-2">
+          <span class="mark {{ 'done' if item.matched_document }}"><i class="bi {{ 'bi-check-lg' if item.matched_document else 'bi-dash' }}"></i></span>
+          <div class="flex-grow-1">
+            <div class="fs-13 fw-700">{{ item.name }}{% if item.mandatory %} <span class="text-danger">*</span>{% endif %}</div>
+            <div class="text-muted-2 fs-12">{{ item.description or 'Required document' }}</div>
+            {% if item.matched_document %}
+              <a class="fs-12 fw-700" href="{{ url_for('documents.detail', document_id=item.matched_document.id) }}">{{ item.matched_document.filename }}</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+      <a class="btn btn-soft-blue btn-sm w-100 mt-3" href="{{ url_for('documents.index') }}"><i class="bi bi-cloud-arrow-up me-1"></i>Manage documents</a>
+    </div>
+    {% endif %}
+
+    <div class="card-ss pad">
+      <h2 class="fs-6">Important</h2>
+      <ul class="list-clean fs-13">
+        <li><i class="bi bi-info-circle-fill"></i><span>This page is a personal diary of your application, not an official tracker.</span></li>
+        <li><i class="bi bi-info-circle-fill"></i><span>Department delays and decisions are not visible to Scheme Saathi.</span></li>
+        <li><i class="bi bi-info-circle-fill"></i><span>Always keep the acknowledgement slip from the official portal or office.</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

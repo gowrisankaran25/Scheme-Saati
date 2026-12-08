@@ -1,0 +1,1068 @@
+{
+  "dataset": {
+    "name": "Scheme Saathi curated starter library",
+    "version": "2026.12",
+    "data_status": "sample",
+    "notice": "Curated by the Scheme Saathi team from information published on official government portals. Every entry is marked as SAMPLE data until an administrator re-verifies it against the source. Amounts, income ceilings and eligibility conditions can change; always confirm on the official portal before applying.",
+    "contact": "Use the official department portal linked in each scheme. Scheme Saathi does not process applications."
+  },
+  "schemes": [
+    {
+      "slug": "pm-kisan",
+      "name": "PM-KISAN Samman Nidhi",
+      "name_ta": "பிரதான் மந்திரி கிசான் சம்மான் நிதி",
+      "name_hi": "प्रधानमंत्री किसान सम्मान निधि",
+      "short_description": "Income support of ₹6,000 per year for eligible landholding farmer families, paid in three instalments.",
+      "description": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a central sector scheme of the Ministry of Agriculture and Farmers Welfare. It provides direct income support to landholding farmer families across the country. The amount is transferred directly to the bank account of the beneficiary. Certain categories such as institutional landholders, income-tax payers and government employees are excluded under the scheme guidelines.",
+      "department": "Ministry of Agriculture and Farmers Welfare",
+      "level": "central",
+      "state": null,
+      "category": "agriculture",
+      "target_beneficiaries": "Landholding farmer families with cultivable land",
+      "benefits": "₹6,000 per year, released in three equal instalments of ₹2,000, credited directly to the beneficiary's bank account.",
+      "eligibility_summary": "Landholding farmer families, subject to exclusions notified by the scheme (for example institutional landholders, income-tax payers and serving or retired government employees). Confirm the current exclusion list on the official portal.",
+      "income_limit": null,
+      "age_min": 18,
+      "age_max": null,
+      "application_mode": "online",
+      "official_url": "https://pmkisan.gov.in",
+      "source_name": "PM-KISAN official portal, Government of India",
+      "source_url": "https://pmkisan.gov.in",
+      "tags": ["farmer", "income support", "direct benefit transfer"],
+      "criteria": [
+        {"field": "occupation", "operator": "in", "value": ["farmer"], "label": "Applicant is a farmer", "is_hard": true},
+        {"field": "age", "operator": "gte", "value": 18, "label": "Applicant is an adult (18 years or older)", "is_hard": true},
+        {"field": "landholding_acres", "operator": "gt", "value": 0, "label": "Family owns cultivable agricultural land", "help_text": "Land records are verified by the local revenue or agriculture office.", "is_hard": true}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and authentication", "mandatory": true},
+        {"name": "Land ownership record", "description": "Patta, chitta or khatauni showing cultivable land", "mandatory": true},
+        {"name": "Bank account passbook", "description": "Account in the applicant's name for direct benefit transfer", "mandatory": true},
+        {"name": "Mobile number", "description": "For OTP and instalment updates", "mandatory": true}
+      ],
+      "application_process": [
+        {"step": "Open the official portal", "detail": "Go to pmkisan.gov.in and choose 'Farmers Corner' → 'New Farmer Registration'."},
+        {"step": "Authenticate", "detail": "Enter your Aadhaar number and the OTP sent to your registered mobile."},
+        {"step": "Fill land and bank details", "detail": "Select your state, enter land survey details and your bank account information."},
+        {"step": "Submit to the local office", "detail": "The application is verified by the village revenue officer / agriculture department before approval."},
+        {"step": "Track your status", "detail": "Use 'Beneficiary Status' on the portal to see instalment and e-KYC status."}
+      ]
+    },
+    {
+      "slug": "pmfby",
+      "name": "Pradhan Mantri Fasal Bima Yojana",
+      "name_ta": "பிரதான் மந்திரி பயிர் காப்பீட்டுத் திட்டம்",
+      "name_hi": "प्रधानमंत्री फसल बीमा योजना",
+      "short_description": "Crop insurance for farmers against yield loss from natural calamities, pests and diseases.",
+      "description": "PMFBY provides comprehensive crop insurance from pre-sowing to post-harvest losses. Farmers pay a small share of the premium and the government subsidises the rest. Claims are assessed through remote sensing, field surveys and crop cutting experiments. Enrolment is usually through the nearest bank, Common Service Centre or the national crop insurance portal.",
+      "department": "Ministry of Agriculture and Farmers Welfare",
+      "level": "central",
+      "state": null,
+      "category": "agriculture",
+      "target_beneficiaries": "Farmers growing notified crops in notified areas",
+      "benefits": "Sum insured based on the scale of finance for the crop. Farmer premium share is capped at 2% for kharif food and oilseed crops, 1.5% for rabi crops and 5% for commercial or horticultural crops.",
+      "eligibility_summary": "Farmers cultivating a notified crop in a notified area, including sharecroppers and tenant farmers with valid land records or an acceptable tenancy document.",
+      "income_limit": null,
+      "age_min": 18,
+      "age_max": null,
+      "application_mode": "both",
+      "official_url": "https://pmfby.gov.in",
+      "source_name": "PMFBY official portal, Government of India",
+      "source_url": "https://pmfby.gov.in",
+      "tags": ["farmer", "crop insurance", "risk cover"],
+      "criteria": [
+        {"field": "occupation", "operator": "in", "value": ["farmer"], "label": "Applicant is a farmer", "is_hard": true},
+        {"field": "age", "operator": "gte", "value": 18, "label": "Applicant is 18 years or older", "is_hard": true},
+        {"field": "landholding_acres", "operator": "gt", "value": 0, "label": "Applicant cultivates land", "is_hard": true}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity", "mandatory": true},
+        {"name": "Land record or tenancy agreement", "description": "Proof of cultivated land", "mandatory": true},
+        {"name": "Bank passbook", "description": "For claim settlement", "mandatory": true},
+        {"name": "Sowing certificate or self-declaration", "description": "As required for the notified crop", "mandatory": false}
+      ],
+      "application_process": [
+        {"step": "Check the notification", "detail": "Confirm that your crop and area are notified for the current season on pmfby.gov.in."},
+        {"step": "Apply before the cut-off date", "detail": "Enrol through your bank, CSC, insurance intermediary or the national portal before the season cut-off."},
+        {"step": "Pay the farmer premium", "detail": "Pay the subsidised premium and keep the receipt."},
+        {"step": "Report crop loss", "detail": "Inform the bank, insurer or agriculture office within 72 hours of a loss event."},
+        {"step": "Claim settlement", "detail": "The insurer assesses the loss and credits the claim to your account."}
+      ]
+    },
+    {
+      "slug": "ayushman-bharat-pmjay",
+      "name": "Ayushman Bharat PM-JAY",
+      "name_ta": "ஆயுஷ்மான் பாரத் பிரதான் மந்திரி ஜன் ஆரோக்கிய யோஜனா",
+      "name_hi": "आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना",
+      "short_description": "Health cover of ₹5 lakh per family per year for hospitalisation at empanelled public and private hospitals.",
+      "description": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana is a health assurance scheme for secondary and tertiary hospitalisation. Eligible families receive an Ayushman card and cashless treatment at empanelled hospitals. Eligibility is primarily based on the SECC 2011 deprivation and occupational categories, with additional categories notified from time to time.",
+      "department": "Ministry of Health and Family Welfare / National Health Authority",
+      "level": "central",
+      "state": null,
+      "category": "health",
+      "target_beneficiaries": "Poor and vulnerable families identified under SECC 2011 and other notified categories",
+      "benefits": "Cashless hospitalisation cover of ₹5 lakh per family per year for listed procedures, including pre and post hospitalisation expenses, with no cap on family size or age.",
+      "eligibility_summary": "Families identified under SECC 2011 deprivation and occupational categories, plus categories notified later (including everyone aged 70 and above under the 2024 expansion). Use the official beneficiary portal to check your family.",
+      "income_limit": null,
+      "age_min": null,
+      "age_max": null,
+      "application_mode": "both",
+      "official_url": "https://pmjay.gov.in",
+      "source_name": "PM-JAY official portal / National Health Authority",
+      "source_url": "https://pmjay.gov.in",
+      "tags": ["health", "hospital", "insurance", "BPL"],
+      "criteria": [
+        {
+          "field": "any_of",
+          "operator": "any_of",
+          "value": [
+            {"field": "age", "operator": "gte", "value": 70, "label": "Aged 70 or above (2024 expansion)"},
+            {"field": "is_bpl", "operator": "truthy", "value": true, "label": "Household is below poverty line"},
+            {"field": "ration_card_type", "operator": "in", "value": ["aay", "phh"], "label": "Household holds an AAY or priority ration card"}
+          ],
+          "label": "Household is covered by the SECC-based beneficiary categories or is aged 70+",
+          "is_hard": true
+        }
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and e-KYC for the Ayushman card", "mandatory": true},
+        {"name": "Ration card", "description": "Family and entitlement proof", "mandatory": true},
+        {"name": "Ayushman card", "description": "Generated after beneficiary verification", "mandatory": false}
+      ],
+      "application_process": [
+        {"step": "Check eligibility", "detail": "Use the 'Am I eligible' search on pmjay.gov.in or beneficiary.nha.gov.in."},
+        {"step": "Complete e-KYC", "detail": "Authenticate with Aadhaar and link your family members."},
+        {"step": "Download the Ayushman card", "detail": "Generate the card for each eligible member."},
+        {"step": "Get treatment", "detail": "Visit an empanelled hospital and show the card at the Ayushman Mitra desk."},
+        {"step": "Cashless discharge", "detail": "The hospital raises the claim; you should not pay for covered procedures."}
+      ]
+    },
+    {
+      "slug": "cmchis-tamil-nadu",
+      "name": "Chief Minister's Comprehensive Health Insurance Scheme (Tamil Nadu)",
+      "name_ta": "முதலமைச்சரின் விரிவான மருத்துவக் காப்பீட்டுத் திட்டம்",
+      "name_hi": "मुख्यमंत्री व्यापक स्वास्थ्य बीमा योजना (तमिलनाडु)",
+      "short_description": "Tamil Nadu health insurance cover of ₹5 lakh per family per year for listed treatments.",
+      "description": "The Chief Minister's Comprehensive Health Insurance Scheme provides cashless treatment for listed procedures through government and empanelled private hospitals in Tamil Nadu. The scheme is implemented by the Tamil Nadu Health Systems Project with a network of hospitals and health camps. Income and family eligibility are verified by the scheme authorities.",
+      "department": "Health and Family Welfare Department, Government of Tamil Nadu",
+      "level": "state",
+      "state": "Tamil Nadu",
+      "category": "health",
+      "target_beneficiaries": "Eligible families domiciled in Tamil Nadu",
+      "benefits": "Cashless treatment cover up to ₹5 lakh per family per year for notified procedures, including follow-up care, at government and empanelled private hospitals.",
+      "eligibility_summary": "Families in Tamil Nadu within the income ceiling notified by the state and holding the required ration card. Confirm the current ceiling and card categories with the scheme office.",
+      "income_limit": 120000,
+      "age_min": null,
+      "age_max": null,
+      "application_mode": "both",
+      "official_url": "https://www.cmchistn.com",
+      "source_name": "CMCHIS official portal, Government of Tamil Nadu",
+      "source_url": "https://www.cmchistn.com",
+      "tags": ["health", "Tamil Nadu", "insurance", "hospital"],
+      "criteria": [
+        {"field": "state", "operator": "eq", "value": "Tamil Nadu", "label": "Applicant lives in Tamil Nadu", "is_hard": true},
+        {"field": "annual_income", "operator": "lte", "value": 120000, "label": "Household income is within the notified ceiling (commonly ₹1,20,000 per year)", "help_text": "Income ceilings and card categories are notified by the state and can change.", "is_hard": true},
+        {
+          "field": "any_of",
+          "operator": "any_of",
+          "value": [
+            {"field": "is_bpl", "operator": "truthy", "value": true, "label": "BPL household"},
+            {"field": "ration_card_type", "operator": "in", "value": ["aay", "phh"], "label": "AAY or priority ration card"}
+          ],
+          "label": "Household holds a BPL / priority ration card",
+          "is_hard": true
+        }
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity of all family members", "mandatory": true},
+        {"name": "Ration card", "description": "Family and eligibility proof", "mandatory": true},
+        {"name": "Income certificate", "description": "Issued by the revenue authority", "mandatory": true},
+        {"name": "Domicile proof", "description": "Tamil Nadu residence proof", "mandatory": false}
+      ],
+      "application_process": [
+        {"step": "Verify eligibility", "detail": "Check your family's status with the scheme office, nearest government hospital or the official portal."},
+        {"step": "Get the CMCHIS card", "detail": "Complete verification at a designated camp or office with the required documents."},
+        {"step": "Visit an empanelled hospital", "detail": "Show the card at the insurance desk before admission."},
+        {"step": "Pre-authorisation", "detail": "The hospital obtains approval for the procedure from the scheme."},
+        {"step": "Cashless treatment", "detail": "Covered procedures are settled directly with the hospital."}
+      ]
+    },
+    {
+      "slug": "pmay-gramin",
+      "name": "Pradhan Mantri Awas Yojana - Gramin",
+      "name_ta": "பிரதான் மந்திரி வீட்டுவசதி திட்டம் (கிராமம்)",
+      "name_hi": "प्रधानमंत्री आवास योजना - ग्रामीण",
+      "short_description": "Assistance for eligible rural households to build a pucca house with basic amenities.",
+      "description": "PMAY-Gramin aims to provide a pucca house with basic amenities to every eligible rural household. Beneficiaries are identified through SECC 2011 and verified by gram sabhas. Assistance is released in instalments linked to construction progress, and convergence is provided for toilet, electricity, LPG and drinking water.",
+      "department": "Ministry of Rural Development",
+      "level": "central",
+      "state": null,
+      "category": "housing",
+      "target_beneficiaries": "Houseless rural families and those living in kutcha or dilapidated houses",
+      "benefits": "Financial assistance for house construction in instalments, with additional convergence support for sanitation, electricity and drinking water.",
+      "eligibility_summary": "Rural households identified as houseless or living in kutcha/dilapidated houses, generally based on SECC 2011, and whose family does not own a pucca house. Final selection is verified by the gram sabha.",
+      "income_limit": null,
+      "age_min": 18,
+      "age_max": null,
+      "application_mode": "both",
+      "official_url": "https://pmayg.nic.in",
+      "source_name": "PMAY-Gramin official portal, Ministry of Rural Development",
+      "source_url": "https://pmayg.nic.in",
+      "tags": ["housing", "rural", "pucca house"],
+      "criteria": [
+        {"field": "area_type", "operator": "eq", "value": "rural", "label": "Household lives in a rural area", "is_hard": true},
+        {"field": "owns_pucca_house", "operator": "falsy", "value": true, "label": "Family does not already own a pucca house", "is_hard": true},
+        {"field": "age", "operator": "gte", "value": 18, "label": "Applicant is 18 years or older", "is_hard": true},
+        {
+          "field": "any_of",
+          "operator": "any_of",
+          "value": [
+            {"field": "is_bpl", "operator": "truthy", "value": true, "label": "BPL household"},
+            {"field": "ration_card_type", "operator": "in", "value": ["aay", "phh"], "label": "AAY or priority ration card"}
+          ],
+          "label": "Household is among the SECC-identified poor households",
+          "help_text": "Final identification uses SECC 2011 and gram sabha verification.",
+          "is_hard": true
+        }
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity of the applicant and family", "mandatory": true},
+        {"name": "Ration card", "description": "Household entitlement proof", "mandatory": true},
+        {"name": "Bank passbook", "description": "Account for instalment transfer", "mandatory": true},
+        {"name": "Land document", "description": "Ownership or allotment proof for the house site", "mandatory": true},
+        {"name": "SECC / beneficiary reference", "description": "As available from the panchayat", "mandatory": false}
+      ],
+      "application_process": [
+        {"step": "Check the beneficiary list", "detail": "Ask the gram panchayat or check the official portal for the SECC beneficiary list."},
+        {"step": "Verify details", "detail": "Confirm family, Aadhaar, bank and land details with the panchayat."},
+        {"step": "Geo-tag and approve", "detail": "The site is geo-tagged and the house design is approved."},
+        {"step": "Construct in stages", "detail": "Build according to the approved design and upload progress photos."},
+        {"step": "Receive instalments", "detail": "Funds are released after each verified stage of construction."}
+      ]
+    },
+    {
+      "slug": "pmay-urban-2",
+      "name": "Pradhan Mantri Awas Yojana - Urban 2.0",
+      "name_ta": "பிரதான் மந்திரி வீட்டுவசதி திட்டம் (நகரம் 2.0)",
+      "name_hi": "प्रधानमंत्री आवास योजना - शहरी 2.0",
+      "short_description": "Housing support for urban families, including interest subsidy on home loans for EWS, LIG and MIG households.",
+      "description": "PMAY-U 2.0 supports eligible urban households to buy, build or rent a home. The scheme offers interest subsidy on home loans and support for affordable rental housing. Beneficiary income categories (EWS, LIG, MIG) determine the applicable benefit. Applications are processed through state urban development agencies and participating banks.",
+      "department": "Ministry of Housing and Urban Affairs",
+      "level": "central",
+      "state": null,
+      "category": "housing",
+      "target_beneficiaries": "Urban households in EWS, LIG and MIG income categories without a pucca house",
+      "benefits": "Interest subsidy on home loans for eligible income categories, support for affordable rental housing, and assistance under state-specific components.",
+      "eligibility_summary": "Urban households within the notified income categories (EWS up to ₹3 lakh, LIG up to ₹6 lakh, MIG up to ₹9 lakh per year under the scheme), without an existing pucca house. Confirm current income slabs and subsidy rules on the official portal.",
+      "income_limit": 900000,
+      "age_min": 18,
+      "age_max": null,
+      "application_mode": "online",
+      "official_url": "https://pmay-urban.gov.in",
+      "source_name": "PMAY-Urban official portal, Ministry of Housing and Urban Affairs",
+      "source_url": "https://pmay-urban.gov.in",
+      "tags": ["housing", "urban", "home loan", "interest subsidy"],
+      "criteria": [
+        {"field": "area_type", "operator": "eq", "value": "urban", "label": "Household lives in an urban area", "is_hard": true},
+        {"field": "annual_income", "operator": "lte", "value": 900000, "label": "Household income is within the MIG ceiling (up to ₹9,00,000 per year)", "is_hard": true},
+        {"field": "owns_pucca_house", "operator": "falsy", "value": true, "label": "Family does not already own a pucca house anywhere in India", "is_hard": true},
+        {"field": "age", "operator": "gte", "value": 18, "label": "Applicant is 18 years or older", "is_hard": true}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and family details", "mandatory": true},
+        {"name": "Income proof", "description": "Salary slips, ITR or income certificate", "mandatory": true},
+        {"name": "Bank passbook", "description": "Savings account for subsidy processing", "mandatory": true},
+        {"name": "Affidavit of no pucca house", "description": "Self-declaration as required by the scheme", "mandatory": true},
+        {"name": "Property documents", "description": "For purchase or construction cases", "mandatory": false}
+      ],
+      "application_process": [
+        {"step": "Check your income category", "detail": "Confirm which EWS/LIG/MIG slab applies to your household."},
+        {"step": "Apply on the portal or through a bank", "detail": "Use the PMAY-U 2.0 portal or an participating bank's housing finance desk."},
+        {"step": "Upload documents", "detail": "Submit identity, income, bank and no-pucca-house declarations."},
+        {"step": "Verification", "detail": "The state agency and lender verify eligibility."},
+        {"step": "Subsidy credit", "detail": "The subsidy is credited to the loan account after sanction and disbursement."}
+      ]
+    },
+    {
+      "slug": "nsp-post-matric-sc",
+      "name": "Post Matric Scholarship for SC Students (NSP)",
+      "name_ta": "தேசிய கல்வி உதவித்தொகை - SC மேல்நிலைக் கல்வி",
+      "name_hi": "अनुसूचित जाति के लिए पोस्ट मैट्रिक छात्रवृत्ति (NSP)",
+      "short_description": "Scholarship support for Scheduled Caste students pursuing post-matriculation education.",
+      "description": "The Post Matric Scholarship for Scheduled Caste students is administered through the National Scholarship Portal. It supports tuition and maintenance costs for students continuing education after class 10. State-specific eligibility and income ceilings apply, and applications are verified by the institution and state department.",
+      "department": "Ministry of Social Justice and Empowerment",
+      "level": "central",
+      "state": null,
+      "category": "education",
+      "target_beneficiaries": "Scheduled Caste students in recognised post-matriculation courses",
+      "benefits": "Tuition fee support plus a maintenance allowance, with rates depending on the course group and hosteller/day-scholar status.",
+      "eligibility_summary": "Students belonging to the Scheduled Castes, enrolled in a recognised post-matriculation course, with parental income within the ceiling notified for the scheme (commonly ₹2.5 lakh per year). Verify the current income limit and course list on the NSP.",
+      "income_limit": 250000,
+      "age_min": 15,
+      "age_max": null,
+      "application_mode": "online",
+      "official_url": "https://scholarships.gov.in",
+      "source_name": "National Scholarship Portal, Government of India",
+      "source_url": "https://scholarships.gov.in",
+      "tags": ["student", "scholarship", "SC", "education"],
+      "criteria": [
+        {"field": "is_student", "operator": "truthy", "value": true, "label": "Applicant is currently studying", "is_hard": true},
+        {"field": "category", "operator": "in", "value": ["sc"], "label": "Applicant belongs to the Scheduled Castes", "is_hard": true},
+        {"field": "annual_income", "operator": "lte", "value": 250000, "label": "Parental income is within the notified ceiling (about ₹2,50,000 per year)", "help_text": "Income ceilings vary by scheme year and state. Check the NSP guidelines.", "is_hard": true},
+        {"field": "age", "operator": "gte", "value": 15, "label": "Applicant is 15 years or older", "is_hard": false}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and bank linkage", "mandatory": true},
+        {"name": "Caste certificate", "description": "Proof of Scheduled Caste status", "mandatory": true},
+        {"name": "Income certificate", "description": "Parental or family income proof", "mandatory": true},
+        {"name": "Marksheet", "description": "Previous qualifying examination", "mandatory": true},
+        {"name": "Bank passbook", "description": "Account in the student's name", "mandatory": true},
+        {"name": "Fee receipt", "description": "Current course fee receipt", "mandatory": false}
+      ],
+      "application_process": [
+        {"step": "Register on the National Scholarship Portal", "detail": "Create a student account at scholarships.gov.in and complete e-KYC."},
+        {"step": "Select the scheme", "detail": "Choose the Post Matric Scholarship for SC students for your state."},
+        {"step": "Fill the application", "detail": "Enter academic, bank and family details and upload documents."},
+        {"step": "Institution verification", "detail": "Your college verifies the application online."},
+        {"step": "State and central verification", "detail": "Track the status on the portal; the scholarship is credited to your bank account."}
+      ]
+    },
+    {
+      "slug": "pudhumai-penn-tn",
+      "name": "Pudhumai Penn Scheme (Tamil Nadu)",
+      "name_ta": "புதுமைப் பெண் திட்டம்",
+      "name_hi": "पुधुमै पेन योजना (तमिलनाडु)",
+      "short_description": "₹1,000 per month for girl students from Tamil Nadu government schools pursuing higher education.",
+      "description": "The Pudhumai Penn Scheme (Moovalur Ramamirtham Ammaiyar Higher Education Assurance Scheme) encourages girl students who studied in Tamil Nadu government schools to continue into higher education. Eligible students receive a monthly assistance until they complete the course, subject to attendance and scheme conditions.",
+      "department": "Higher Education Department, Government of Tamil Nadu",
+      "level": "state",
+      "state": "Tamil Nadu",
+      "category": "education",
+      "target_beneficiaries": "Girl students who studied classes 6 to 12 in Tamil Nadu government schools",
+      "benefits": "₹1,000 per month during the higher education course, subject to the scheme's attendance and eligibility conditions.",
+      "eligibility_summary": "Girl students from Tamil Nadu who studied classes 6-12 in government schools and are enrolled in a recognised higher education course. Students from government-aided schools may be covered under separate government orders; confirm with the college or portal.",
+      "income_limit": null,
+      "age_min": 17,
+      "age_max": null,
+      "application_mode": "online",
+      "official_url": "https://penkalvi.tn.gov.in",
+      "source_name": "Pudhumai Penn official portal, Government of Tamil Nadu",
+      "source_url": "https://penkalvi.tn.gov.in",
+      "tags": ["student", "girl", "Tamil Nadu", "higher education"],
+      "criteria": [
+        {"field": "state", "operator": "eq", "value": "Tamil Nadu", "label": "Applicant is from Tamil Nadu", "is_hard": true},
+        {"field": "gender", "operator": "eq", "value": "female", "label": "Applicant is a girl student", "is_hard": true},
+        {"field": "is_student", "operator": "truthy", "value": true, "label": "Applicant is currently enrolled in higher education", "is_hard": true},
+        {"field": "education_level", "operator": "in", "value": ["plus_two", "graduate", "postgraduate"], "label": "Applicant has completed class 12 and is in higher education", "is_hard": false},
+        {"field": "age", "operator": "gte", "value": 17, "label": "Applicant is 17 years or older", "is_hard": true}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity", "mandatory": true},
+        {"name": "Class 10 and 12 marksheets", "description": "Proof of schooling", "mandatory": true},
+        {"name": "Government school study certificate", "description": "Proof of classes 6-12 in a government school", "mandatory": true},
+        {"name": "College admission proof", "description": "Bonafide or admission certificate", "mandatory": true},
+        {"name": "Bank passbook", "description": "Account in the student's name", "mandatory": true}
+      ],
+      "application_process": [
+        {"step": "Apply through your college", "detail": "Colleges collect applications from eligible first-year students."},
+        {"step": "Complete the portal application", "detail": "Register on penkalvi.tn.gov.in with Aadhaar and academic details."},
+        {"step": "Upload documents", "detail": "Submit school study certificate, marksheets and bank details."},
+        {"step": "Verification", "detail": "The college and higher education department verify your details."},
+        {"step": "Monthly credit", "detail": "Assistance is credited to your bank account subject to attendance."}
+      ]
+    },
+    {
+      "slug": "pm-mudra-yojana",
+      "name": "Pradhan Mantri MUDRA Yojana",
+      "name_ta": "பிரதான் மந்திரி முத்ரா யோஜனா",
+      "name_hi": "प्रधानमंत्री मुद्रा योजना",
+      "short_description": "Collateral-free loans up to ₹10 lakh for non-farm micro and small enterprises.",
+      "description": "Pradhan Mantri MUDRA Yojana provides collateral-free institutional credit to micro and small enterprises in manufacturing, trading, services and allied agriculture. Loans are offered in three categories: Shishu, Kishore and Tarun, depending on the stage of the business. Banks and microfinance institutions sanction the loans under the scheme guidelines.",
+      "department": "Department of Financial Services, Ministry of Finance",
+      "level": "central",
+      "state": null,
+      "category": "business",
+      "target_beneficiaries": "Non-farm micro and small enterprise owners and aspiring entrepreneurs",
+      "benefits": "Collateral-free loans up to ₹10 lakh, with Shishu (up to ₹50,000), Kishore (₹50,000 to ₹5 lakh) and Tarun (₹5 lakh to ₹10 lakh) categories.",
+      "eligibility_summary": "Indian citizens running or starting a non-farm micro enterprise, with a viable business plan. The lender assesses repayment capacity and credit history. Agricultural crop loans are not covered under MUDRA.",
+      "income_limit": null,
+      "age_min": 18,
+      "age_max": null,
+      "application_mode": "both",
+      "official_url": "https://www.mudra.org.in",
+      "source_name": "MUDRA official portal, Government of India",
+      "source_url": "https://www.mudra.org.in",
+      "tags": ["business", "loan", "MSME", "entrepreneur"],
+      "criteria": [
+        {"field": "age", "operator": "gte", "value": 18, "label": "Applicant is 18 years or older", "is_hard": true},
+        {"field": "has_bank_account", "operator": "truthy", "value": true, "label": "Applicant has a bank account", "is_hard": true},
+        {
+          "field": "any_of",
+          "operator": "any_of",
+          "value": [
+            {"field": "has_business", "operator": "truthy", "value": true, "label": "Runs a micro enterprise"},
+            {"field": "occupation", "operator": "in", "value": ["self_employed", "street_vendor", "artisan"], "label": "Self-employed, vendor or artisan"}
+          ],
+          "label": "Applicant runs or is starting a non-farm micro enterprise",
+          "is_hard": true
+        }
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and address", "mandatory": true},
+        {"name": "Bank passbook", "description": "Loan account and repayment", "mandatory": true},
+        {"name": "Business plan or quotation", "description": "Purpose and cost estimate", "mandatory": false},
+        {"name": "Udyam registration", "description": "MSME registration, if available", "mandatory": false},
+        {"name": "Income proof", "description": "As requested by the lender", "mandatory": false}
+      ],
+      "application_process": [
+        {"step": "Choose a lender", "detail": "Approach a bank, NBFC or microfinance institution offering MUDRA loans."},
+        {"step": "Prepare a simple business plan", "detail": "Explain the activity, costs, expected income and repayment source."},
+        {"step": "Submit the application", "detail": "Complete the lender's form with KYC and business details."},
+        {"step": "Sanction and disbursement", "detail": "The lender appraises the proposal and sanctions the loan."},
+        {"step": "Repay and build credit", "detail": "Timely repayment enables higher Kishore or Tarun loans later."}
+      ]
+    },
+    {
+      "slug": "stand-up-india",
+      "name": "Stand Up India Scheme",
+      "name_ta": "ஸ்டாண்ட் அப் இந்தியா திட்டம்",
+      "name_hi": "स्टैंड अप इंडिया योजना",
+      "short_description": "Bank loans from ₹10 lakh to ₹1 crore for SC/ST and women entrepreneurs.",
+      "description": "Stand Up India promotes entrepreneurship among Scheduled Caste, Scheduled Tribe and women entrepreneurs by facilitating bank loans for greenfield enterprises. Each bank branch is expected to support at least one SC/ST and one woman borrower. The scheme offers composite loans for setting up a new manufacturing, trading, service or agri-allied activity.",
+      "department": "Department of Financial Services, Ministry of Finance",
+      "level": "central",
+      "state": null,
+      "category": "business",
+      "target_beneficiaries": "SC/ST and women entrepreneurs setting up a greenfield enterprise",
+      "benefits": "Composite bank loans between ₹10 lakh and ₹1 crore covering term loan and working capital, with handholding support and credit guarantee cover as applicable.",
+      "eligibility_summary": "SC/ST or woman entrepreneurs aged 18 or above, setting up their first (greenfield) enterprise in manufacturing, services, trading or agri-allied activities, with a viable project and no default to a bank. Confirm the current guidelines with the lender.",
+      "income_limit": null,
+      "age_min": 18,
+      "age_max": null,
+      "application_mode": "both",
+      "official_url": "https://www.standupmitra.in",
+      "source_name": "Stand Up India portal, Department of Financial Services",
+      "source_url": "https://www.standupmitra.in",
+      "tags": ["business", "loan", "SC", "ST", "women entrepreneur"],
+      "criteria": [
+        {"field": "age", "operator": "gte", "value": 18, "label": "Applicant is 18 years or older", "is_hard": true},
+        {
+          "field": "any_of",
+          "operator": "any_of",
+          "value": [
+            {"field": "category", "operator": "in", "value": ["sc", "st"], "label": "Applicant belongs to SC or ST"},
+            {"field": "gender", "operator": "eq", "value": "female", "label": "Applicant is a woman entrepreneur"}
+          ],
+          "label": "Applicant is an SC/ST or woman entrepreneur",
+          "is_hard": true
+        },
+        {"field": "has_bank_account", "operator": "truthy", "value": true, "label": "Applicant has a bank account", "is_hard": true}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and address", "mandatory": true},
+        {"name": "Project report or business plan", "description": "Activity, costs, projections and repayment plan", "mandatory": true},
+        {"name": "Bank statements", "description": "Existing banking relationship", "mandatory": false},
+        {"name": "Caste certificate", "description": "For SC/ST applicants", "mandatory": false},
+        {"name": "Udyam registration", "description": "Enterprise registration, if available", "mandatory": false}
+      ],
+      "application_process": [
+        {"step": "Prepare your project", "detail": "Document the product or service, costs, market and repayment capacity."},
+        {"step": "Apply on the portal", "detail": "Register the proposal on standupmitra.in and choose a lender."},
+        {"step": "Submit to the bank", "detail": "Complete KYC and submit the project report to the selected bank branch."},
+        {"step": "Appraisal and sanction", "detail": "The bank assesses the proposal and sanctions the composite loan."},
+        {"step": "Disbursement and handholding", "detail": "Receive funds and use the portal's support services for mentoring."}
+      ]
+    },
+    {
+      "slug": "pm-svanidhi",
+      "name": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+      "name_ta": "பிரதான் மந்திரி தெரு வியாபாரிகள் ஆத்மநிர்பர் நிதி",
+      "name_hi": "प्रधानमंत्री स्ट्रीट वेंडर आत्मनिर्भर निधि",
+      "short_description": "Working capital loans of ₹10,000 to ₹50,000 for urban street vendors, with interest subsidy.",
+      "description": "PM SVANidhi provides affordable working capital loans to street vendors in urban areas to resume their businesses after the pandemic. Vendors can graduate to higher loan tranches on timely repayment. The scheme also offers a 7% interest subsidy and cashback for digital transactions.",
+      "department": "Ministry of Housing and Urban Affairs",
+      "level": "central",
+      "state": null,
+      "category": "business",
+      "target_beneficiaries": "Street vendors with a certificate of vending or letter of recommendation from an urban local body",
+      "benefits": "First loan of ₹10,000, second of ₹20,000 and third of ₹50,000 on timely repayment, with 7% annual interest subsidy and digital transaction cashback.",
+      "eligibility_summary": "Street vendors in urban local body areas who hold a certificate of vending or a letter of recommendation from the ULB, or were identified in the 2019 vendor survey.",
+      "income_limit": null,
+      "age_min": 18,
+      "age_max": null,
+      "application_mode": "online",
+      "official_url": "https://pmsvanidhi.mohua.gov.in",
+      "source_name": "PM SVANidhi official portal, Ministry of Housing and Urban Affairs",
+      "source_url": "https://pmsvanidhi.mohua.gov.in",
+      "tags": ["street vendor", "loan", "urban", "working capital"],
+      "criteria": [
+        {"field": "is_street_vendor", "operator": "truthy", "value": true, "label": "Applicant is a street vendor", "is_hard": true},
+        {"field": "age", "operator": "gte", "value": 18, "label": "Applicant is 18 years or older", "is_hard": true},
+        {"field": "area_type", "operator": "eq", "value": "urban", "label": "Vending activity is in an urban local body area", "help_text": "The scheme is administered through urban local bodies.", "is_hard": false},
+        {"field": "has_bank_account", "operator": "truthy", "value": true, "label": "Applicant has a bank account", "is_hard": true}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and e-KYC", "mandatory": true},
+        {"name": "Certificate of vending or ULB letter", "description": "Proof of vending activity", "mandatory": true},
+        {"name": "Bank passbook", "description": "Loan disbursement and repayment", "mandatory": true},
+        {"name": "Mobile number", "description": "OTP and application updates", "mandatory": true}
+      ],
+      "application_process": [
+        {"step": "Register on the portal", "detail": "Sign in to pmsvanidhi.mohua.gov.in with your mobile number and Aadhaar."},
+        {"step": "Verify vending status", "detail": "Enter the vending certificate, ULB letter or survey reference."},
+        {"step": "Choose a lender", "detail": "Select a participating bank or microfinance institution."},
+        {"step": "Complete KYC", "detail": "Provide Aadhaar, bank details and consent for verification."},
+        {"step": "Receive the loan", "detail": "The lender sanctions and disburses the working capital loan."}
+      ]
+    },
+    {
+      "slug": "pm-vishwakarma",
+      "name": "PM Vishwakarma Scheme",
+      "name_ta": "பிரதான் மந்திரி விஸ்வகர்மா திட்டம்",
+      "name_hi": "प्रधानमंत्री विश्वकर्मा योजना",
+      "short_description": "Toolkit incentive, skill training and collateral-free credit for traditional artisans and craftspeople.",
+      "description": "PM Vishwakarma supports artisans and craftspeople working in eighteen traditional trades. Registered beneficiaries receive skill training with a stipend, a toolkit incentive, collateral-free credit at a concessional interest rate and incentives for digital transactions. Registration is through the Common Service Centre network and the scheme portal.",
+      "department": "Ministry of Micro, Small and Medium Enterprises",
+      "level": "central",
+      "state": null,
+      "category": "skills",
+      "target_beneficiaries": "Traditional artisans and craftspeople in the 18 notified trades",
+      "benefits": "Toolkit incentive of ₹15,000, skill training with a ₹500 per day stipend, collateral-free loans of ₹1 lakh and ₹2 lakh at 5% interest, and digital transaction incentives.",
+      "eligibility_summary": "Artisans or craftspeople aged 18 or above working in one of the 18 notified trades, not already availing a similar central or state credit scheme. Family members are generally limited to one beneficiary per household; confirm the current rules on the portal.",
+      "income_limit": null,
+      "age_min": 18,
+      "age_max": null,
+      "application_mode": "online",
+      "official_url": "https://pmvishwakarma.gov.in",
+      "source_name": "PM Vishwakarma official portal, Ministry of MSME",
+      "source_url": "https://pmvishwakarma.gov.in",
+      "tags": ["artisan", "craft", "skill", "loan", "toolkit"],
+      "criteria": [
+        {"field": "is_artisan", "operator": "truthy", "value": true, "label": "Applicant works in a traditional artisan trade", "is_hard": true},
+        {"field": "age", "operator": "gte", "value": 18, "label": "Applicant is 18 years or older", "is_hard": true},
+        {"field": "has_bank_account", "operator": "truthy", "value": true, "label": "Applicant has a bank account", "is_hard": false}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and e-KYC", "mandatory": true},
+        {"name": "Bank passbook", "description": "Account for benefits and credit", "mandatory": true},
+        {"name": "Proof of trade", "description": "Self-declaration or certificate from a local body", "mandatory": true},
+        {"name": "Ration card", "description": "Family verification, where requested", "mandatory": false}
+      ],
+      "application_process": [
+        {"step": "Visit a Common Service Centre", "detail": "Registration is done through a CSC or the official portal."},
+        {"step": "Complete e-KYC", "detail": "Authenticate with Aadhaar and biometric verification."},
+        {"step": "Select your trade", "detail": "Choose one of the 18 notified trades and provide proof of work."},
+        {"step": "Verification", "detail": "The district committee verifies the application."},
+        {"step": "Training and benefits", "detail": "Attend the basic training, receive the toolkit incentive and apply for credit."}
+      ]
+    },
+    {
+      "slug": "atal-pension-yojana",
+      "name": "Atal Pension Yojana",
+      "name_ta": "அடல் பென்ஷன் யோஜனா",
+      "name_hi": "अटल पेंशन योजना",
+      "short_description": "Guaranteed monthly pension of ₹1,000 to ₹5,000 after age 60 for subscribers aged 18-40.",
+      "description": "Atal Pension Yojana is a government-backed pension scheme for citizens, particularly those in the unorganised sector. Subscribers contribute regularly until age 60 and then receive a guaranteed monthly pension depending on their chosen contribution level. The spouse receives the pension after the subscriber, and the nominee receives the accumulated corpus.",
+      "department": "Department of Financial Services / PFRDA",
+      "level": "central",
+      "state": null,
+      "category": "social-security",
+      "target_beneficiaries": "Citizens aged 18-40, especially unorganised sector workers",
+      "benefits": "Guaranteed monthly pension of ₹1,000, ₹2,000, ₹3,000, ₹4,000 or ₹5,000 after age 60, with spouse pension and return of corpus to the nominee.",
+      "eligibility_summary": "Indian citizens aged between 18 and 40 with a savings bank or post office account. Income-tax payers are not eligible under the current scheme rules. Confirm the exclusion list and contribution chart with your bank.",
+      "income_limit": null,
+      "age_min": 18,
+      "age_max": 40,
+      "application_mode": "both",
+      "official_url": "https://www.npscra.nsdl.co.in",
+      "source_name": "NPS Trust / PFRDA official portal",
+      "source_url": "https://www.npscra.nsdl.co.in",
+      "tags": ["pension", "unorganised", "savings", "retirement"],
+      "criteria": [
+        {"field": "age", "operator": "between", "value": [18, 40], "label": "Applicant is between 18 and 40 years old", "is_hard": true},
+        {"field": "has_bank_account", "operator": "truthy", "value": true, "label": "Applicant has a savings bank or post office account", "is_hard": true},
+        {"field": "employment_sector", "operator": "eq", "value": "unorganised", "label": "Unorganised sector worker (scheme is targeted here)", "is_hard": false}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and KYC", "mandatory": true},
+        {"name": "Bank passbook", "description": "Auto-debit of contributions", "mandatory": true},
+        {"name": "Mobile number", "description": "OTP and contribution alerts", "mandatory": true},
+        {"name": "Nominee details", "description": "Spouse or nominee information", "mandatory": true}
+      ],
+      "application_process": [
+        {"step": "Choose your pension amount", "detail": "Select ₹1,000 to ₹5,000 monthly pension and see the contribution chart."},
+        {"step": "Approach your bank", "detail": "Complete the APY registration form at your bank or post office."},
+        {"step": "Provide Aadhaar and nominee details", "detail": "Complete KYC and nominate your spouse or nominee."},
+        {"step": "Set up auto-debit", "detail": "Contributions are debited monthly, quarterly or half-yearly."},
+        {"step": "Receive pension at 60", "detail": "The pension is credited to your account after you turn 60."}
+      ]
+    },
+    {
+      "slug": "pmjjby",
+      "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+      "name_ta": "பிரதான் மந்திரி ஜீவன் ஜோதி பீமா யோஜனா",
+      "name_hi": "प्रधानमंत्री जीवन ज्योति बीमा योजना",
+      "short_description": "Life insurance cover of ₹2 lakh at an annual premium of ₹436 for bank account holders aged 18-50.",
+      "description": "PMJJBY is a one-year life insurance scheme renewable every year. It offers a death cover for any reason to bank or post office account holders who join through auto-debit. The scheme is administered by banks and life insurers under the Jan Suraksha programme.",
+      "department": "Department of Financial Services, Ministry of Finance",
+      "level": "central",
+      "state": null,
+      "category": "insurance",
+      "target_beneficiaries": "Bank or post office account holders aged 18-50",
+      "benefits": "Life cover of ₹2 lakh payable to the nominee on the death of the insured member for any reason, subject to the scheme terms.",
+      "eligibility_summary": "Savings bank or post office account holders aged between 18 and 50 who enrol before the scheme cut-off and consent to auto-debit of the annual premium.",
+      "income_limit": null,
+      "age_min": 18,
+      "age_max": 50,
+      "application_mode": "both",
+      "official_url": "https://www.jansuraksha.gov.in",
+      "source_name": "Jan Suraksha official portal, Government of India",
+      "source_url": "https://www.jansuraksha.gov.in",
+      "tags": ["insurance", "life cover", "jan suraksha"],
+      "criteria": [
+        {"field": "age", "operator": "between", "value": [18, 50], "label": "Applicant is between 18 and 50 years old", "is_hard": true},
+        {"field": "has_bank_account", "operator": "truthy", "value": true, "label": "Applicant has a savings bank or post office account", "is_hard": true}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and KYC", "mandatory": true},
+        {"name": "Bank passbook", "description": "Auto-debit and nominee details", "mandatory": true},
+        {"name": "Consent and nomination form", "description": "Signed enrolment form", "mandatory": true}
+      ],
+      "application_process": [
+        {"step": "Check your bank account", "detail": "Ensure your savings account is active and KYC-compliant."},
+        {"step": "Fill the enrolment form", "detail": "Complete the PMJJBY form with nominee details and auto-debit consent."},
+        {"step": "Submit to your bank", "detail": "Online banking, the branch or a CSC can accept the enrolment."},
+        {"step": "Premium auto-debit", "detail": "The annual premium is debited from your account each year."},
+        {"step": "Renew annually", "detail": "Keep sufficient balance to continue the cover."}
+      ]
+    },
+    {
+      "slug": "pmsby",
+      "name": "Pradhan Mantri Suraksha Bima Yojana",
+      "name_ta": "பிரதான் மந்திரி சுரக்ஷா பீமா யோஜனா",
+      "name_hi": "प्रधानमंत्री सुरक्षा बीमा योजना",
+      "short_description": "Accident insurance cover of ₹2 lakh at an annual premium of ₹20 for account holders aged 18-70.",
+      "description": "PMSBY is an accident insurance scheme available to bank and post office account holders. It covers accidental death and total disability, with a lower cover for partial disability. Enrolment is through auto-debit consent, and the scheme is renewable every year.",
+      "department": "Department of Financial Services, Ministry of Finance",
+      "level": "central",
+      "state": null,
+      "category": "insurance",
+      "target_beneficiaries": "Bank or post office account holders aged 18-70",
+      "benefits": "₹2 lakh for accidental death or total disability and ₹1 lakh for partial disability, subject to the scheme terms.",
+      "eligibility_summary": "Savings bank or post office account holders aged between 18 and 70 who consent to the annual auto-debit.",
+      "income_limit": null,
+      "age_min": 18,
+      "age_max": 70,
+      "application_mode": "both",
+      "official_url": "https://www.jansuraksha.gov.in",
+      "source_name": "Jan Suraksha official portal, Government of India",
+      "source_url": "https://www.jansuraksha.gov.in",
+      "tags": ["insurance", "accident cover", "jan suraksha"],
+      "criteria": [
+        {"field": "age", "operator": "between", "value": [18, 70], "label": "Applicant is between 18 and 70 years old", "is_hard": true},
+        {"field": "has_bank_account", "operator": "truthy", "value": true, "label": "Applicant has a savings bank or post office account", "is_hard": true}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and KYC", "mandatory": true},
+        {"name": "Bank passbook", "description": "Auto-debit and claim settlement", "mandatory": true},
+        {"name": "Consent form", "description": "Signed enrolment form", "mandatory": true}
+      ],
+      "application_process": [
+        {"step": "Use your savings account", "detail": "Ensure the account is active and linked to your mobile number."},
+        {"step": "Fill the form", "detail": "Complete the PMSBY form with auto-debit consent."},
+        {"step": "Submit", "detail": "Apply through net banking, the branch or a CSC."},
+        {"step": "Premium debit", "detail": "₹20 is debited annually to keep the cover active."},
+        {"step": "Claim", "detail": "The nominee or insured can claim through the bank with the required documents."}
+      ]
+    },
+    {
+      "slug": "ignoaps",
+      "name": "Indira Gandhi National Old Age Pension Scheme",
+      "name_ta": "இந்திரா காந்தி தேசிய முதியோர் ஓய்வூதியத் திட்டம்",
+      "name_hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना",
+      "short_description": "Monthly pension assistance for eligible citizens aged 60 and above living below the poverty line.",
+      "description": "IGNOAPS is part of the National Social Assistance Programme. It provides central assistance to older persons from below poverty line households. State governments often add a top-up, so the actual amount received varies by state. Applications are processed through the local social welfare or revenue office.",
+      "department": "Ministry of Rural Development (National Social Assistance Programme)",
+      "level": "central",
+      "state": null,
+      "category": "social-security",
+      "target_beneficiaries": "BPL citizens aged 60 and above",
+      "benefits": "Central assistance of ₹200 per month for ages 60-79 and ₹500 per month for ages 80 and above, usually supplemented by a state top-up.",
+      "eligibility_summary": "Citizens aged 60 or above belonging to a below poverty line household, as identified by the state. The final pension amount depends on the state's top-up.",
+      "income_limit": null,
+      "age_min": 60,
+      "age_max": null,
+      "application_mode": "both",
+      "official_url": "https://nsap.nic.in",
+      "source_name": "National Social Assistance Programme portal",
+      "source_url": "https://nsap.nic.in",
+      "tags": ["pension", "senior citizen", "BPL", "social security"],
+      "criteria": [
+        {"field": "age", "operator": "gte", "value": 60, "label": "Applicant is 60 years or older", "is_hard": true},
+        {"field": "is_bpl", "operator": "truthy", "value": true, "label": "Household is below the poverty line", "is_hard": true},
+        {"field": "has_bank_account", "operator": "truthy", "value": true, "label": "Applicant has a bank or post office account", "is_hard": false}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and age proof", "mandatory": true},
+        {"name": "Age proof", "description": "Birth certificate, voter ID or school record", "mandatory": true},
+        {"name": "BPL card or certificate", "description": "Poverty status proof", "mandatory": true},
+        {"name": "Bank passbook", "description": "Pension credit account", "mandatory": true}
+      ],
+      "application_process": [
+        {"step": "Contact the local office", "detail": "Apply at the panchayat, municipality or social welfare office."},
+        {"step": "Fill the NSAP application", "detail": "Provide personal, family, BPL and bank details."},
+        {"step": "Verification", "detail": "The local authority verifies age, residence and BPL status."},
+        {"step": "Sanction", "detail": "The state sanctions the pension and registers the beneficiary."},
+        {"step": "Monthly credit", "detail": "Pension is credited to the bank or post office account."}
+      ]
+    },
+    {
+      "slug": "ignwps",
+      "name": "Indira Gandhi National Widow Pension Scheme",
+      "name_ta": "இந்திரா காந்தி தேசிய விதவை ஓய்வூதியத் திட்டம்",
+      "name_hi": "इंदिरा गांधी राष्ट्रीय विधवा पेंशन योजना",
+      "short_description": "Monthly pension assistance for widowed women aged 40-79 from below poverty line households.",
+      "description": "The Indira Gandhi National Widow Pension Scheme provides central assistance to widowed women from below poverty line households. It is part of the National Social Assistance Programme and is administered through state social welfare departments. State top-ups may increase the amount actually received.",
+      "department": "Ministry of Rural Development (National Social Assistance Programme)",
+      "level": "central",
+      "state": null,
+      "category": "social-security",
+      "target_beneficiaries": "Widowed women aged 40-79 from BPL households",
+      "benefits": "Central assistance of ₹300 per month, usually supplemented by the state government.",
+      "eligibility_summary": "Widowed women aged between 40 and 79 belonging to a below poverty line household, as verified by the state.",
+      "income_limit": null,
+      "age_min": 40,
+      "age_max": 79,
+      "application_mode": "both",
+      "official_url": "https://nsap.nic.in",
+      "source_name": "National Social Assistance Programme portal",
+      "source_url": "https://nsap.nic.in",
+      "tags": ["pension", "widow", "women", "BPL"],
+      "criteria": [
+        {"field": "gender", "operator": "eq", "value": "female", "label": "Applicant is a woman", "is_hard": true},
+        {"field": "marital_status", "operator": "eq", "value": "widowed", "label": "Applicant is widowed", "is_hard": true},
+        {"field": "age", "operator": "between", "value": [40, 79], "label": "Applicant is between 40 and 79 years old", "is_hard": true},
+        {"field": "is_bpl", "operator": "truthy", "value": true, "label": "Household is below the poverty line", "is_hard": true},
+        {"field": "has_bank_account", "operator": "truthy", "value": true, "label": "Applicant has a bank account", "is_hard": false}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and age proof", "mandatory": true},
+        {"name": "Death certificate of spouse", "description": "Proof of widowhood", "mandatory": true},
+        {"name": "BPL card or certificate", "description": "Poverty status proof", "mandatory": true},
+        {"name": "Bank passbook", "description": "Pension credit account", "mandatory": true}
+      ],
+      "application_process": [
+        {"step": "Visit the local office", "detail": "Apply through the panchayat, municipality or social welfare office."},
+        {"step": "Submit the NSAP form", "detail": "Attach identity, widowhood, BPL and bank documents."},
+        {"step": "Verification", "detail": "The local authority verifies the details."},
+        {"step": "Sanction and registration", "detail": "The state approves the pension."},
+        {"step": "Monthly credit", "detail": "The pension is credited to the beneficiary's account."}
+      ]
+    },
+    {
+      "slug": "nfsa-food-security",
+      "name": "National Food Security Act - Subsidised / Free Foodgrain",
+      "name_ta": "தேசிய உணவுப் பாதுகாப்புச் சட்டம் - மானிய / இலவச உணவு தானியம்",
+      "name_hi": "राष्ट्रीय खाद्य सुरक्षा अधिनियम - रियायती / मुफ्त अनाज",
+      "short_description": "Monthly foodgrain entitlements for priority households and Antyodaya families under the NFSA.",
+      "description": "The National Food Security Act provides subsidised or free foodgrain to eligible households through the public distribution system. Priority households receive 5 kg per person per month and Antyodaya Anna Yojana families receive 35 kg per family per month. Under the Pradhan Mantri Garib Kalyan Anna Yojana extension, the grain is distributed free of cost as notified by the central government.",
+      "department": "Department of Food and Public Distribution",
+      "level": "central",
+      "state": null,
+      "category": "food-security",
+      "target_beneficiaries": "Priority households and Antyodaya families covered under the NFSA",
+      "benefits": "5 kg of foodgrain per person per month for priority households and 35 kg per family per month for AAY families, free of cost while the PMGKAY extension applies.",
+      "eligibility_summary": "Households included in the state's NFSA list as priority households or Antyodaya families. Inclusion is determined by the state using its eligibility criteria, not by this platform.",
+      "income_limit": null,
+      "age_min": null,
+      "age_max": null,
+      "application_mode": "offline",
+      "official_url": "https://nfsa.gov.in",
+      "source_name": "Department of Food and Public Distribution",
+      "source_url": "https://nfsa.gov.in",
+      "tags": ["food", "ration", "PDS", "BPL"],
+      "criteria": [
+        {
+          "field": "any_of",
+          "operator": "any_of",
+          "value": [
+            {"field": "is_bpl", "operator": "truthy", "value": true, "label": "BPL household"},
+            {"field": "ration_card_type", "operator": "in", "value": ["aay", "phh"], "label": "AAY or priority household card"}
+          ],
+          "label": "Household is included as a priority or Antyodaya family",
+          "help_text": "State governments maintain the final NFSA list.",
+          "is_hard": true
+        }
+      ],
+      "required_documents": [
+        {"name": "Ration card", "description": "Existing or applied ration card", "mandatory": true},
+        {"name": "Aadhaar card", "description": "Identity of family members", "mandatory": true},
+        {"name": "Address proof", "description": "Residence in the state", "mandatory": true},
+        {"name": "Income or BPL proof", "description": "As required by the state", "mandatory": false}
+      ],
+      "application_process": [
+        {"step": "Check your ration card", "detail": "Confirm that your family is listed as a priority or AAY household."},
+        {"step": "Apply for a new card if needed", "detail": "Submit the state ration card application at the taluk or municipal office."},
+        {"step": "Verification", "detail": "The taluk supply officer verifies family and residence details."},
+        {"step": "Collect entitlements", "detail": "Buy your monthly entitlement from the fair price shop using biometric authentication."},
+        {"step": "Report issues", "detail": "Use the state food department helpline if your entitlement is denied."}
+      ]
+    },
+    {
+      "slug": "pm-ujjwala",
+      "name": "Pradhan Mantri Ujjwala Yojana 2.0",
+      "name_ta": "பிரதான் மந்திரி உஜ்வலா யோஜனா 2.0",
+      "name_hi": "प्रधानमंत्री उज्ज्वला योजना 2.0",
+      "short_description": "Free LPG connection, first refill and stove for eligible women from poor households.",
+      "description": "Pradhan Mantri Ujjwala Yojana provides clean cooking fuel to women from below poverty line and other eligible poor households. The scheme offers a deposit-free LPG connection, the first refill and a stove free of cost. A cylinder subsidy is also notified from time to time. Applications are made through the LPG distributor or the official portal.",
+      "department": "Ministry of Petroleum and Natural Gas",
+      "level": "central",
+      "state": null,
+      "category": "utilities",
+      "target_beneficiaries": "Adult women from poor households without an existing LPG connection",
+      "benefits": "Deposit-free LPG connection, first refill and stove at no cost, plus a cylinder subsidy as notified by the government.",
+      "eligibility_summary": "Adult women from BPL, AAY, priority household or other eligible poor categories, whose household does not already have an LPG connection. Migrant families can self-declare their address under the 2.0 phase.",
+      "income_limit": null,
+      "age_min": 18,
+      "age_max": null,
+      "application_mode": "both",
+      "official_url": "https://www.pmuy.gov.in",
+      "source_name": "PM Ujjwala official portal, Ministry of Petroleum and Natural Gas",
+      "source_url": "https://www.pmuy.gov.in",
+      "tags": ["LPG", "women", "clean cooking", "BPL"],
+      "criteria": [
+        {"field": "gender", "operator": "eq", "value": "female", "label": "Applicant is an adult woman", "is_hard": true},
+        {"field": "age", "operator": "gte", "value": 18, "label": "Applicant is 18 years or older", "is_hard": true},
+        {
+          "field": "any_of",
+          "operator": "any_of",
+          "value": [
+            {"field": "is_bpl", "operator": "truthy", "value": true, "label": "BPL household"},
+            {"field": "ration_card_type", "operator": "in", "value": ["aay", "phh"], "label": "AAY or priority household card"}
+          ],
+          "label": "Household belongs to an eligible poor category",
+          "is_hard": true
+        }
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and address of the applicant", "mandatory": true},
+        {"name": "Ration card", "description": "Household eligibility proof", "mandatory": true},
+        {"name": "Bank passbook", "description": "For subsidy transfer", "mandatory": true},
+        {"name": "Self-declaration for migrant households", "description": "Where the applicant lacks a local address proof", "mandatory": false}
+      ],
+      "application_process": [
+        {"step": "Check for an existing connection", "detail": "The household should not already have an LPG connection."},
+        {"step": "Apply online or at a distributor", "detail": "Use pmuy.gov.in or visit an LPG distributor with the documents."},
+        {"step": "Complete e-KYC", "detail": "Provide Aadhaar, bank and family details."},
+        {"step": "Receive the connection", "detail": "The distributor installs the connection with the first refill and stove."},
+        {"step": "Subsidy", "detail": "The notified cylinder subsidy is credited to the bank account."}
+      ]
+    },
+    {
+      "slug": "pm-surya-ghar",
+      "name": "PM Surya Ghar: Muft Bijli Yojana",
+      "name_ta": "பிரதான் மந்திரி சூர்ய கர்: முப்த் பிஜ்லி யோஜனா",
+      "name_hi": "प्रधानमंत्री सूर्य घर: मुफ्त बिजली योजना",
+      "short_description": "Rooftop solar subsidy for households, with up to 300 units of free electricity per month.",
+      "description": "PM Surya Ghar aims to install rooftop solar systems in one crore households. Eligible households receive a central subsidy based on system capacity and can use the generated electricity, sell surplus to the grid, and benefit from reduced bills. Installation is through registered vendors and requires feasibility approval from the local distribution company.",
+      "department": "Ministry of New and Renewable Energy",
+      "level": "central",
+      "state": null,
+      "category": "utilities",
+      "target_beneficiaries": "Indian households with an own home and a roof suitable for solar panels",
+      "benefits": "Central subsidy of ₹30,000 per kW for the first 2 kW, ₹18,000 per kW for the third kW (maximum ₹78,000), and up to 300 units of free electricity per month for a 3 kW system.",
+      "eligibility_summary": "Indian households with their own home, a suitable roof and a valid electricity connection. The distribution company confirms technical feasibility. This platform uses home ownership as a proxy; final approval rests with the DISCOM.",
+      "income_limit": null,
+      "age_min": 18,
+      "age_max": null,
+      "application_mode": "online",
+      "official_url": "https://pmsuryaghar.gov.in",
+      "source_name": "PM Surya Ghar official portal, Ministry of New and Renewable Energy",
+      "source_url": "https://pmsuryaghar.gov.in",
+      "tags": ["solar", "electricity", "subsidy", "household"],
+      "criteria": [
+        {"field": "owns_pucca_house", "operator": "truthy", "value": true, "label": "Household owns a home with a roof suitable for solar panels", "help_text": "Home ownership is used as a proxy here; the DISCOM verifies roof feasibility.", "is_hard": true},
+        {"field": "has_bank_account", "operator": "truthy", "value": true, "label": "Applicant has a bank account for the subsidy", "is_hard": true},
+        {"field": "age", "operator": "gte", "value": 18, "label": "Applicant is 18 years or older", "is_hard": true}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and address", "mandatory": true},
+        {"name": "Electricity bill", "description": "Consumer number and connection details", "mandatory": true},
+        {"name": "Roof ownership proof", "description": "Property tax receipt, sale deed or equivalent", "mandatory": true},
+        {"name": "Bank passbook", "description": "Subsidy credit account", "mandatory": true}
+      ],
+      "application_process": [
+        {"step": "Register on the portal", "detail": "Create an account on pmsuryaghar.gov.in with your electricity consumer number."},
+        {"step": "Feasibility approval", "detail": "The DISCOM reviews your rooftop and connection capacity."},
+        {"step": "Choose a registered vendor", "detail": "Select an empanelled installer and approve the quotation."},
+        {"step": "Installation and net meter", "detail": "The system is installed and a net meter is fitted."},
+        {"step": "Subsidy credit", "detail": "Submit the completion documents; the subsidy is credited to your bank account."}
+      ]
+    },
+    {
+      "slug": "mgnrega",
+      "name": "Mahatma Gandhi National Rural Employment Guarantee Scheme",
+      "name_ta": "மகாத்மா காந்தி தேசிய ஊரக வேலை உறுதித் திட்டம்",
+      "name_hi": "महात्मा गांधी राष्ट्रीय ग्रामीण रोजगार गारंटी योजना",
+      "short_description": "Up to 100 days of guaranteed wage employment per year for every rural household.",
+      "description": "MGNREGA guarantees at least 100 days of unskilled manual wage employment in a financial year to every rural household whose adult members are willing to do public work. Wages are paid directly to the bank or post office account within the timelines set by the Act. Work is provided within a specified distance of the village.",
+      "department": "Ministry of Rural Development",
+      "level": "central",
+      "state": null,
+      "category": "employment",
+      "target_beneficiaries": "Rural households with adult members willing to do unskilled manual work",
+      "benefits": "Guaranteed employment for up to 100 days per household per financial year at the notified state wage rate, with unemployment allowance if work is not provided within the stipulated time.",
+      "eligibility_summary": "Rural households whose adult members volunteer for unskilled manual work. Applicants must be local residents with a job card, and wages require a bank or post office account.",
+      "income_limit": null,
+      "age_min": 18,
+      "age_max": null,
+      "application_mode": "offline",
+      "official_url": "https://nrega.nic.in",
+      "source_name": "MGNREGA official portal, Ministry of Rural Development",
+      "source_url": "https://nrega.nic.in",
+      "tags": ["employment", "rural", "wage", "job card"],
+      "criteria": [
+        {"field": "area_type", "operator": "eq", "value": "rural", "label": "Household lives in a rural area", "is_hard": true},
+        {"field": "age", "operator": "gte", "value": 18, "label": "Applicant is an adult (18 years or older)", "is_hard": true},
+        {"field": "has_bank_account", "operator": "truthy", "value": true, "label": "Applicant has a bank or post office account", "is_hard": true}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity of adult household members", "mandatory": true},
+        {"name": "Address proof", "description": "Residence in the gram panchayat", "mandatory": true},
+        {"name": "Bank or post office passbook", "description": "Wage payment account", "mandatory": true},
+        {"name": "Passport-size photograph", "description": "For the job card", "mandatory": true}
+      ],
+      "application_process": [
+        {"step": "Apply for a job card", "detail": "Submit a family details form at the gram panchayat."},
+        {"step": "Receive the job card", "detail": "The panchayat issues a job card with photographs of adult members."},
+        {"step": "Submit a written work demand", "detail": "Request work in writing with the job card number."},
+        {"step": "Work allocation", "detail": "Work should be provided within 15 days, usually within 5 km."},
+        {"step": "Wage payment", "detail": "Wages are credited to the bank or post office account based on measured work."}
+      ]
+    },
+    {
+      "slug": "pmkvy-4",
+      "name": "Pradhan Mantri Kaushal Vikas Yojana 4.0",
+      "name_ta": "பிரதான் மந்திரி கௌசல் விகாஸ் யோஜனா 4.0",
+      "name_hi": "प्रधानमंत्री कौशल विकास योजना 4.0",
+      "short_description": "Short-term skill training with certification and placement support for youth.",
+      "description": "PMKVY 4.0 provides short-term skill training aligned with industry demand, including new-age courses such as AI, robotics, drones and mechatronics. Training is delivered through empanelled training centres and includes certification, soft skills and placement assistance. Some courses offer stipend support as per the scheme guidelines.",
+      "department": "Ministry of Skill Development and Entrepreneurship",
+      "level": "central",
+      "state": null,
+      "category": "skills",
+      "target_beneficiaries": "Youth seeking short-term skill training and employment",
+      "benefits": "Free or subsidised short-term training, assessment and certification, with placement support and stipend where applicable.",
+      "eligibility_summary": "Youth aged 15-45 who are not in full-time formal education and are looking for skill training or upskilling. Course-specific requirements may apply.",
+      "income_limit": null,
+      "age_min": 15,
+      "age_max": 45,
+      "application_mode": "online",
+      "official_url": "https://www.pmkvyofficial.org",
+      "source_name": "PMKVY official portal, Ministry of Skill Development and Entrepreneurship",
+      "source_url": "https://www.pmkvyofficial.org",
+      "tags": ["skill", "training", "youth", "employment", "certification"],
+      "criteria": [
+        {"field": "age", "operator": "between", "value": [15, 45], "label": "Applicant is between 15 and 45 years old", "is_hard": true},
+        {"field": "occupation", "operator": "in", "value": ["student", "unemployed", "daily_wage", "self_employed", "homemaker", "other"], "label": "Applicant is looking for skilling or a job", "is_hard": false}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and enrolment", "mandatory": true},
+        {"name": "Education certificate", "description": "Highest qualification", "mandatory": false},
+        {"name": "Bank passbook", "description": "For stipend, where applicable", "mandatory": false},
+        {"name": "Photograph", "description": "Passport-size photo", "mandatory": true}
+      ],
+      "application_process": [
+        {"step": "Find a training centre", "detail": "Search for courses on the PMKVY portal or the Skill India Digital platform."},
+        {"step": "Check course eligibility", "detail": "Review the qualification and age requirements for the job role."},
+        {"step": "Enrol with Aadhaar", "detail": "Complete enrolment and attendance through the Skill India Digital platform."},
+        {"step": "Complete training", "detail": "Attend the course and the assessment."},
+        {"step": "Certification and placement", "detail": "Receive your certificate and use the placement support."}
+      ]
+    },
+    {
+      "slug": "kalaignar-magalir-urimai",
+      "name": "Kalaignar Magalir Urimai Thogai (Tamil Nadu)",
+      "name_ta": "கலைஞர் மகளிர் உரிமைத் தொகை",
+      "name_hi": "कलैंजर मगलिर उरिमै थोगै (तमिलनाडु)",
+      "short_description": "Monthly rights assistance of ₹1,000 for eligible women heads of families in Tamil Nadu.",
+      "description": "The Kalaignar Magalir Urimai Thogai scheme provides a monthly assistance to eligible women heads of families in Tamil Nadu. Eligibility considers family income, landholding, electricity consumption and other notified exclusions. Applications are processed through camps and the official portal, with verification by the revenue department.",
+      "department": "Social Welfare and Women Empowerment Department, Government of Tamil Nadu",
+      "level": "state",
+      "state": "Tamil Nadu",
+      "category": "women-child",
+      "target_beneficiaries": "Eligible women heads of families residing in Tamil Nadu",
+      "benefits": "₹1,000 per month credited to the bank account of the eligible woman head of the family.",
+      "eligibility_summary": "Women heads of families in Tamil Nadu within the notified annual income ceiling (about ₹2.5 lakh) and other limits on landholding, electricity use and tax status. Confirm the current exclusion list before applying.",
+      "income_limit": 250000,
+      "age_min": 18,
+      "age_max": null,
+      "application_mode": "both",
+      "official_url": "https://kmut.tn.gov.in",
+      "source_name": "Kalaignar Magalir Urimai Thogai portal, Government of Tamil Nadu",
+      "source_url": "https://kmut.tn.gov.in",
+      "tags": ["women", "Tamil Nadu", "income support", "woman head"],
+      "criteria": [
+        {"field": "state", "operator": "eq", "value": "Tamil Nadu", "label": "Applicant lives in Tamil Nadu", "is_hard": true},
+        {"field": "gender", "operator": "eq", "value": "female", "label": "Applicant is a woman", "is_hard": true},
+        {"field": "is_woman_head", "operator": "truthy", "value": true, "label": "Applicant is the head of her family", "is_hard": true},
+        {"field": "annual_income", "operator": "lte", "value": 250000, "label": "Family income is within the notified ceiling (about ₹2,50,000 per year)", "is_hard": true},
+        {"field": "age", "operator": "gte", "value": 18, "label": "Applicant is 18 years or older", "is_hard": true}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and family verification", "mandatory": true},
+        {"name": "Ration card", "description": "Family unit proof", "mandatory": true},
+        {"name": "Income certificate", "description": "Family income proof", "mandatory": true},
+        {"name": "Bank passbook", "description": "Account in the woman's name", "mandatory": true},
+        {"name": "Electricity bill", "description": "For consumption-based verification", "mandatory": false}
+      ],
+      "application_process": [
+        {"step": "Check the eligibility conditions", "detail": "Review income, landholding, electricity and tax exclusions on the portal."},
+        {"step": "Apply online or at a camp", "detail": "Use the official portal or attend a revenue department camp."},
+        {"step": "Complete e-KYC", "detail": "Provide Aadhaar, ration card and bank details."},
+        {"step": "Verification", "detail": "Revenue officials verify family and income details."},
+        {"step": "Monthly credit", "detail": "The assistance is credited to the eligible woman's bank account."}
+      ]
+    },
+    {
+      "slug": "pm-jan-dhan",
+      "name": "Pradhan Mantri Jan Dhan Yojana",
+      "name_ta": "பிரதான் மந்திரி ஜன் தன் யோஜனா",
+      "name_hi": "प्रधानमंत्री जन धन योजना",
+      "short_description": "Zero-balance bank account with a RuPay card, accident cover and overdraft facility.",
+      "description": "Pradhan Mantri Jan Dhan Yojana promotes financial inclusion by providing every household with a basic savings bank account. Account holders receive a RuPay debit card, accident insurance cover and access to an overdraft facility after satisfactory account operation. Accounts can be opened at any bank branch or through a Bank Mitra.",
+      "department": "Department of Financial Services, Ministry of Finance",
+      "level": "central",
+      "state": null,
+      "category": "social-security",
+      "target_beneficiaries": "Unbanked and under-banked households, including minors above 10 with guardian consent",
+      "benefits": "Zero-balance savings account, RuPay debit card, ₹2 lakh accident cover under PMSBY-linked benefits, and an overdraft of up to ₹10,000 after satisfactory operation.",
+      "eligibility_summary": "Any Indian citizen who does not already have a basic savings bank account, including minors aged 10 and above with a guardian. People who already hold a bank account are not eligible for a new Jan Dhan account.",
+      "income_limit": null,
+      "age_min": 10,
+      "age_max": null,
+      "application_mode": "both",
+      "official_url": "https://pmjdy.gov.in",
+      "source_name": "PM Jan Dhan Yojana official portal",
+      "source_url": "https://pmjdy.gov.in",
+      "tags": ["bank account", "financial inclusion", "RuPay", "savings"],
+      "criteria": [
+        {"field": "age", "operator": "gte", "value": 10, "label": "Applicant is 10 years or older", "is_hard": true},
+        {"field": "has_bank_account", "operator": "falsy", "value": true, "label": "Applicant does not already have a bank account", "is_hard": true}
+      ],
+      "required_documents": [
+        {"name": "Aadhaar card", "description": "Identity and e-KYC", "mandatory": true},
+        {"name": "Passport-size photograph", "description": "For the account record", "mandatory": true},
+        {"name": "Address proof", "description": "If the address differs from Aadhaar", "mandatory": false},
+        {"name": "Guardian documents", "description": "For applicants aged 10-17", "mandatory": false}
+      ],
+      "application_process": [
+        {"step": "Visit a bank branch or Bank Mitra", "detail": "Take your Aadhaar and photograph."},
+        {"step": "Fill the account opening form", "detail": "Choose the basic savings account with RuPay card."},
+        {"step": "Complete e-KYC", "detail": "Authenticate with Aadhaar or provide the required KYC documents."},
+        {"step": "Receive the passbook and card", "detail": "Collect your account details and RuPay card."},
+        {"step": "Use the account", "detail": "Operate the account regularly to become eligible for the overdraft facility."}
+      ]
+    }
+  ]
+}

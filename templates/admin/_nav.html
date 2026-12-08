@@ -1,0 +1,9 @@
+{% set ep = request.endpoint or '' %}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <a class="btn btn-sm {{ 'btn-primary' if ep == 'admin.dashboard' else 'btn-ghost' }}" href="{{ url_for('admin.dashboard') }}"><i class="bi bi-grid-1x2 me-1"></i>{{ t('admin.overview') }}</a>
+  <a class="btn btn-sm {{ 'btn-primary' if ep in ['admin.schemes','admin.new_scheme','admin.edit_scheme'] else 'btn-ghost' }}" href="{{ url_for('admin.schemes') }}"><i class="bi bi-bank me-1"></i>{{ t('admin.schemes') }}</a>
+  <a class="btn btn-sm {{ 'btn-primary' if ep in ['admin.users','admin.user_detail'] else 'btn-ghost' }}" href="{{ url_for('admin.users') }}"><i class="bi bi-people me-1"></i>{{ t('admin.users') }}</a>
+  <a class="btn btn-sm {{ 'btn-primary' if ep == 'admin.analytics_view' else 'btn-ghost' }}" href="{{ url_for('admin.analytics_view') }}"><i class="bi bi-graph-up me-1"></i>{{ t('admin.analytics') }}</a>
+  <a class="btn btn-sm {{ 'btn-primary' if ep == 'admin.freshness' else 'btn-ghost' }}" href="{{ url_for('admin.freshness') }}"><i class="bi bi-clock-history me-1"></i>{{ t('admin.freshness') }}</a>
+  <a class="btn btn-sm {{ 'btn-primary' if ep == 'admin.audit' else 'btn-ghost' }}" href="{{ url_for('admin.audit') }}"><i class="bi bi-journal-text me-1"></i>{{ t('admin.audit') }}</a>
+</div>

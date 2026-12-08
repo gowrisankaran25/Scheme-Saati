@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ t('auth.login_title') }} — {{ APP_NAME }}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <aside class="auth-aside">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-5">
+        <span class="brand-mark" aria-hidden="true"><i class="bi bi-flower2"></i></span>
+        <span class="brand-text"><strong style="color:#fff">{{ APP_NAME }}</strong><span style="color:rgba(255,255,255,.55)">{{ APP_TAGLINE }}</span></span>
+      </div>
+      <h2>Your benefits,<br>explained clearly.</h2>
+      <p class="mb-4">Sign in to see matched schemes, document checklists and application progress in one place.</p>
+      <div class="aside-point"><i class="bi bi-check-circle-fill"></i><div><strong class="d-block">Rule-based eligibility</strong><span class="fs-13" style="color:rgba(255,255,255,.7)">Every verdict shows the exact condition that passed or failed.</span></div></div>
+      <div class="aside-point"><i class="bi bi-check-circle-fill"></i><div><strong class="d-block">Seven AI agents</strong><span class="fs-13" style="color:rgba(255,255,255,.7)">Discovery, documents, guidance and follow-up working together.</span></div></div>
+      <div class="aside-point"><i class="bi bi-check-circle-fill"></i><div><strong class="d-block">Tamil, Hindi, English</strong><span class="fs-13" style="color:rgba(255,255,255,.7)">Type or speak — answers come back in your language.</span></div></div>
+    </div>
+    <p class="fs-12 mb-0" style="color:rgba(255,255,255,.5)">{{ DISCLAIMER }}</p>
+  </aside>
+
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div class="mb-3 d-lg-none">
+        <a class="navbar-brand" href="{{ url_for('main.index') }}">
+          <span class="brand-mark" aria-hidden="true"><i class="bi bi-flower2"></i></span>
+          <span class="brand-text"><strong>{{ APP_NAME }}</strong><span>{{ APP_TAGLINE }}</span></span>
+        </a>
+      </div>
+      <div class="card-ss">
+        <h1 class="fs-3 mb-1">{{ t('auth.login_title') }}</h1>
+        <p class="text-muted-2 fs-13 mb-4">{{ t('auth.login_subtitle') }}</p>
+
+        <form method="post" novalidate>
+          {{ form.hidden_tag() }}
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.email.id }}">{{ t('auth.email') }}</label>
+            {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="you@example.com", autocomplete="email", inputmode="email") }}
+            {% for error in form.email.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="mb-2">
+            <label class="form-label" for="{{ form.password.id }}">{{ t('auth.password') }}</label>
+            {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="••••••••", autocomplete="current-password") }}
+            {% for error in form.password.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="form-check">
+              {{ form.remember(class="form-check-input") }}
+              <label class="form-check-label" for="{{ form.remember.id }}">{{ t('auth.remember') }}</label>
+            </div>
+            <span class="fs-12 text-muted-2">Demo accounts below</span>
+          </div>
+          <button class="btn btn-primary w-100" type="submit"><i class="bi bi-box-arrow-in-right me-2"></i>{{ t('auth.sign_in') }}</button>
+        </form>
+
+        <div class="demo-box mt-3">
+          <div class="d-flex align-items-center gap-2 mb-1"><i class="bi bi-lightning-charge-fill"></i><strong>{{ t('auth.demo') }}</strong></div>
+          Citizen: <code>demo@schemesaathi.local</code> / <code>Demo@12345</code><br>
+          Admin: <code>admin@schemesaathi.local</code> / <code>Admin@12345</code>
+        </div>
+
+        <p class="text-center text-muted-2 fs-13 mt-4 mb-0">
+          {{ t('auth.no_account') }} <a class="fw-700" href="{{ url_for('auth.register') }}">{{ t('auth.create_account') }}</a>
+        </p>
+      </div>
+      <p class="text-center text-muted-2 fs-12 mt-3 mb-0">By signing in you accept the terms of use and privacy notice.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
