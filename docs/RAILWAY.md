@@ -7,7 +7,9 @@ gives you an HTTPS domain. The app uses PostgreSQL in production.
 
 | File | Purpose |
 | --- | --- |
-| `railway.json` | Nixpacks build, start command, health check, restart policy |
+| `railpack.json` | Railpack build config and the authoritative start command |
+| `Procfile` | Fallback `web:` process if Railpack's config file is ignored |
+| `railway.json` | Legacy config-as-code: health check and restart policy |
 | `.python-version` | Python 3.12 for the build |
 | `requirements.txt` | `gunicorn` + `psycopg[binary]` included |
 | `config.py` | Accepts Railway's `postgres://` / `postgresql://` URLs |
@@ -21,6 +23,12 @@ gunicorn "run:app" --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
 ```
 
 `init-db` and `seed` are idempotent, so restarts do not duplicate schemes.
+
+> Railway's current builder is **Railpack**. It does not read
+> `railway.json`'s `deploy.startCommand` (that file is now legacy), so the start
+> command lives in `railpack.json` under `deploy.startCommand`, with `Procfile`
+> as a fallback. A build that fails with “No start command detected” means
+> neither file was uploaded — check `.railwayignore`.
 
 ## Option A — Railway dashboard (recommended, no CLI)
 

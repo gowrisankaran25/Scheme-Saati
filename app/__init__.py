@@ -6,7 +6,7 @@ import os
 from datetime import date, datetime
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, request, session
+from flask import Flask, jsonify, render_template, request, session, url_for
 from flask_login import current_user
 
 from config import get_config
@@ -125,6 +125,20 @@ def _register_jinja_helpers(app: Flask) -> None:
 
     app.jinja_env.globals["supported_languages"] = SUPPORTED_LANGUAGES
 
+    @app.template_global()
+    def asset(filename: str) -> str:
+        """Static URL with a file-mtime cache buster.
+
+        Without it, a returning visitor can keep an old ``app.js`` from the
+        browser cache after a deploy (the exact failure that silently breaks
+        the chat form).
+        """
+        try:
+            version = int((Path(app.static_folder) / filename).stat().st_mtime)
+        except OSError:
+            version = 0
+        return url_for("static", filename=filename, v=version)
+
 
 def _register_security_headers(app: Flask) -> None:
     @app.after_request
@@ -139,6 +153,12 @@ def _register_security_headers(app: Flask) -> None:
             response.headers.setdefault(
                 "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
             )
+        # Read-only public API, consumed by the GitHub Pages project site.
+        if request.path.startswith("/api/v1/"):
+            response.headers.setdefault("Access-Control-Allow-Origin", "*")
+            response.headers.setdefault("Access-Control-Allow-Methods", "GET, OPTIONS")
+            response.headers.setdefault("Access-Control-Allow-Headers", "Content-Type")
+            response.headers.setdefault("Vary", "Origin")
         if not app.debug:
             response.headers.setdefault(
                 "Content-Security-Policy",

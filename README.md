@@ -8,6 +8,13 @@ Flask application — not a mock-up — with a real database, a deterministic
 eligibility engine, a nine-node agent graph, OCR-ready document handling and a
 versioned JSON API.
 
+**Live demo:** <https://scheme-saathi-production.up.railway.app> ·
+**Project site:** <https://gowrisankaran25.github.io/Scheme-Saati/>
+
+> Demo accounts: `demo@schemesaathi.local / Demo@12345` (citizen) and
+> `admin@schemesaathi.local / Admin@12345` (administrator). These are seed
+> credentials for the hackathon build — change them before any real deployment.
+
 > **Data honesty:** every seeded scheme is marked **sample data** until an
 > administrator compares it with the official source. Scheme Saathi is not a
 > government portal. It never submits an application, never claims official

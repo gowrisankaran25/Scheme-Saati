@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheme Saathi — An AI companion for government schemes</title>
+<meta name="description" content="Scheme Saathi is a multi-agent AI prototype that helps citizens discover government schemes, understand eligibility rule by rule, prepare documents and track applications — in English, Tamil and Hindi.">
+<link rel="canonical" href="https://gowrisankaran25.github.io/Scheme-Saati/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scheme Saathi — An AI companion for government schemes">
+<meta property="og:description" content="A working Flask + multi-agent prototype for scheme discovery, explainable eligibility, document checklists, application guidance and multilingual assistance.">
+<meta property="og:url" content="https://gowrisankaran25.github.io/Scheme-Saati/">
+<meta property="og:image" content="https://gowrisankaran25.github.io/Scheme-Saati/assets/screenshots/home.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a2342'/%3E%3Cpath d='M16 7l7 4v6c0 4-3 6.5-7 8-4-1.5-7-4-7-8v-6l7-4z' fill='none' stroke='%235eead4' stroke-width='1.8'/%3E%3Cpath d='M12.6 16l2.2 2.2 4.6-4.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l7 3.8v5.6c0 4.1-2.9 6.8-7 8.6-4.1-1.8-7-4.5-7-8.6V6.8L12 3z"/>
+          <path d="M8.8 12.1l2.2 2.2 4.4-4.4"/>
+        </svg>
+      </span>
+      <span>Scheme Saathi<small>AI companion for schemes</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#agents">Agents</a>
+      <a href="#screens">Screens</a>
+      <a href="#stack">Stack</a>
+      <a href="#docs">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://scheme-saathi-production.up.railway.app" target="_blank" rel="noopener noreferrer">Live demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="pill"><span class="dot" aria-hidden="true"></span>GENISYS ’27 · Agentic AI Hackathon</span>
+          <h1 id="hero-title">Find the government benefits <span class="grad">you deserve.</span></h1>
+          <p class="lede">
+            Scheme Saathi reads your profile, explains eligibility rule by rule, checks your documents
+            and walks you through the official application path — in English, தமிழ் or हिन्दी.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://scheme-saathi-production.up.railway.app" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              Open live demo
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/gowrisankaran25/Scheme-Saati" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5a10.2 10.2 0 0 0 6.8-9.6C22 6.6 17.5 2 12 2z"/></svg>
+              View source
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              24 curated schemes
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18"/></svg>
+              3 languages
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.3 7.8-8 9-4.7-1.2-8-4.5-8-9V7l8-4z"/></svg>
+              Explainable eligibility
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="shot-frame">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="addr">scheme-saathi · find your benefits</span></div>
+            <img src="assets/screenshots/home.jpeg" width="1280" height="900" alt="Scheme Saathi landing page with a live agent trace" fetchpriority="high">
+          </div>
+          <div class="floating-card" aria-live="polite">
+            <span class="ic" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-8M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+            </span>
+            <span>
+              <span id="apiStatus">Live API · checking…</span>
+              <small>Flask + PostgreSQL · sample data</small>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="Project at a glance">
+        <div class="stat"><strong>7</strong><span>specialised agents</span></div>
+        <div class="stat"><strong>24</strong><span>seeded schemes</span></div>
+        <div class="stat"><strong>15</strong><span>database tables</span></div>
+        <div class="stat"><strong>53</strong><span>passing tests</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">What it does</p>
+        <h2 id="features-title">From “which scheme fits me?” to a tracked application.</h2>
+        <p>Every answer is grounded in the scheme library, every eligibility verdict is rule-based, and every record carries an honest data-status label.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <span class="ic tone-blue" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+          </span>
+          <h3>Scheme discovery</h3>
+          <p>Search and filter by category, state and level, with semantic suggestions while you type. Hybrid retrieval ranks the best candidates.</p>
+        </article>
+
+        <article class="feature reveal">
+          <span class="ic tone-teal" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          <h3>Explainable eligibility</h3>
+          <p>Each rule is evaluated with your own facts and shown as met, unmet or unknown. No guessed rules, no invented benefits.</p>
+        </article>
+
+        <article class="feature reveal">
+          <span class="ic tone-amber" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          </span>
+          <h3>Document checklists</h3>
+          <p>Upload a PDF or image with consent, extract what is readable, and see a per-scheme checklist. Review is advisory, never an official verification.</p>
+        </article>
+
+        <article class="feature reveal">
+          <span class="ic tone-navy" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 12h8M8 16h5"/></svg>
+          </span>
+          <h3>Application guidance</h3>
+          <p>Official steps, documents to carry, fees and deadlines — with a link to the department portal for the final word.</p>
+        </article>
+
+        <article class="feature reveal">
+          <span class="ic tone-blue" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-3 2V12a8 8 0 0 1 8-8h1a8 8 0 0 1 8 8z"/><path d="M9 11h6M9 14h4"/></svg>
+          </span>
+          <h3>Multilingual assistant</h3>
+          <p>Ask in English, Tamil or Hindi. The assistant routes to the right agents and shows its 9-step trace on every answer.</p>
+        </article>
+
+        <article class="feature reveal">
+          <span class="ic tone-teal" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+          </span>
+          <h3>Tracking &amp; analytics</h3>
+          <p>A personal application diary with status history, plus an admin console for schemes, citizens, freshness and audit.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="agents" class="agents" aria-labelledby="agents-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Under the hood</p>
+        <h2 id="agents-title">Seven agents. One traceable run.</h2>
+        <p>A LangGraph-compatible state graph compiles a nine-node pipeline. The UI renders the same trace the backend recorded.</p>
+      </div>
+
+      <div class="agent-grid">
+        <article class="agent"><h3>User Profiling</h3><p>Loads the citizen profile and surfaces the facts that are still missing.</p></article>
+        <article class="agent"><h3>Scheme Discovery</h3><p>Retrieval over the curated library, ranked by profile fit and query intent.</p></article>
+        <article class="agent"><h3>Eligibility Assessment</h3><p>Deterministic rules. Eligible, potentially eligible, or ineligible — with reasons.</p></article>
+        <article class="agent"><h3>Document Verification</h3><p>Maps uploads to required documents and flags what still needs checking.</p></article>
+        <article class="agent"><h3>Application Guidance</h3><p>Official steps and links. It never fills or submits a government form.</p></article>
+        <article class="agent"><h3>Multilingual Voice</h3><p>Language detection, translation scaffolding and browser speech input.</p></article>
+        <article class="agent"><h3>Follow-up</h3><p>Reminders, next questions and nudges for applications that have gone quiet.</p></article>
+
+        <div class="agent-trace" aria-label="Sample agent trace">
+          <span class="node">language</span><span class="arrow">→</span>
+          <span class="node">intent</span><span class="arrow">→</span>
+          <span class="node on">profile</span><span class="arrow">→</span>
+          <span class="node on">discovery</span><span class="arrow">→</span>
+          <span class="node on">eligibility</span><span class="arrow">→</span>
+          <span class="node">documents</span><span class="arrow">→</span>
+          <span class="node">guidance</span><span class="arrow">→</span>
+          <span class="node">follow-up</span><span class="arrow">→</span>
+          <span class="node on">synthesize</span>
+          <span style="margin-left:auto;color:#7fe7d6;font-weight:700">9 steps · Offline reasoning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens" aria-labelledby="screens-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Real screens, not mock-ups</p>
+        <h2 id="screens-title">Captured from the running application.</h2>
+        <p>These screenshots come from the seeded demo account and the admin console, served by Flask and rendered by Jinja.</p>
+      </div>
+
+      <div class="shots">
+        <figure class="shot reveal" style="margin:0">
+          <img src="assets/screenshots/dashboard.jpeg" width="1280" height="900" loading="lazy" alt="Citizen dashboard with scheme counts, eligibility donut and recommendations">
+          <figcaption class="cap"><strong>Citizen dashboard</strong><span>Saved schemes, active applications and a live eligibility overview.</span></figcaption>
+        </figure>
+
+        <figure class="shot reveal" style="margin:0">
+          <img src="assets/screenshots/assistant.jpeg" width="1280" height="900" loading="lazy" alt="AI assistant answering a question with grounded scheme sources">
+          <figcaption class="cap"><strong>Grounded assistant</strong><span>Recommendations cite the schemes and show the agent trace for the run.</span></figcaption>
+        </figure>
+
+        <figure class="shot reveal" style="margin:0">
+          <img src="assets/screenshots/eligibility.jpeg" width="1280" height="900" loading="lazy" alt="Eligibility checker showing eligible, needs info and not eligible verdicts">
+          <figcaption class="cap"><strong>Eligibility checker</strong><span>24 schemes assessed, verdicts explained and missing facts requested.</span></figcaption>
+        </figure>
+
+        <figure class="shot reveal" style="margin:0">
+          <img src="assets/screenshots/schemes.jpeg" width="1280" height="900" loading="lazy" alt="Scheme discovery page with filters and sample data labels">
+          <figcaption class="cap"><strong>Scheme discovery</strong><span>Filters by category, state and level — every card labelled as sample data.</span></figcaption>
+        </figure>
+
+        <figure class="shot reveal" style="margin:0">
+          <img src="assets/screenshots/freshness.jpeg" width="1280" height="900" loading="lazy" alt="Admin data freshness page with sample and verified counters">
+          <figcaption class="cap"><strong>Data freshness</strong><span>Admins compare a record with the official source before marking it verified.</span></figcaption>
+        </figure>
+
+        <figure class="shot reveal" style="margin:0">
+          <img src="assets/screenshots/analytics.jpeg" width="1280" height="900" loading="lazy" alt="Admin analytics page with usage counters and charts">
+          <figcaption class="cap"><strong>Admin analytics</strong><span>Aggregate usage without exposing personal document contents.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">The citizen journey</p>
+        <h2 id="flow-title">Four steps, no jargon.</h2>
+        <p>The same flow works for a farmer in Tamil Nadu, a student applying for a scholarship, or a family checking health cover.</p>
+      </div>
+      <div class="flow">
+        <article class="step reveal"><span class="n">1</span><h3>Tell us about you</h3><p>Age, state, income band, occupation and household facts. You control what you share.</p></article>
+        <article class="step reveal"><span class="n">2</span><h3>See what fits</h3><p>Discovery ranks schemes, and the rule engine explains every condition it checked.</p></article>
+        <article class="step reveal"><span class="n">3</span><h3>Prepare documents</h3><p>A checklist per scheme, with owner-only uploads and a clear consent step.</p></article>
+        <article class="step reveal"><span class="n">4</span><h3>Apply and track</h3><p>Follow official steps on the department portal, then keep your own progress diary here.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" aria-labelledby="stack-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Built to be inspected</p>
+        <h2 id="stack-title">A real stack, not a slide deck.</h2>
+        <p>Small, dependency-light choices where they matter — with clean seams for production services.</p>
+      </div>
+
+      <div class="stack-wrap reveal">
+        <div class="stack-cols">
+          <div>
+            <h3>Backend</h3>
+            <div class="chips">
+              <span class="chip">Python 3</span>
+              <span class="chip">Flask 3</span>
+              <span class="chip">SQLAlchemy 2</span>
+              <span class="chip">Flask-Login</span>
+              <span class="chip">Flask-WTF</span>
+              <span class="chip">SQLite / PostgreSQL</span>
+              <span class="chip">Gunicorn</span>
+            </div>
+          </div>
+          <div>
+            <h3>AI &amp; documents</h3>
+            <div class="chips">
+              <span class="chip">Custom StateGraph</span>
+              <span class="chip">Hashed embeddings + RAG</span>
+              <span class="chip">OpenAI-compatible LLM</span>
+              <span class="chip">PyMuPDF</span>
+              <span class="chip">Tesseract (optional)</span>
+              <span class="chip">Pillow</span>
+            </div>
+          </div>
+          <div>
+            <h3>Frontend &amp; delivery</h3>
+            <div class="chips">
+              <span class="chip">Jinja2</span>
+              <span class="chip">Bootstrap 5</span>
+              <span class="chip">Chart.js</span>
+              <span class="chip">Web Speech API</span>
+              <span class="chip">Vanilla JS</span>
+              <span class="chip">Railway</span>
+              <span class="chip">pytest</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="honesty-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Trust by design</p>
+        <h2 id="honesty-title">Honest about what it is — and is not.</h2>
+      </div>
+
+      <div class="split">
+        <div class="panel reveal">
+          <h3>Sample data, clearly labelled</h3>
+          <p>Every seeded scheme is stored as <strong>sample data</strong>, with a real official portal link. The interface says so on each card, each detail page and the admin console.</p>
+          <p>A record marked <strong>verified</strong> only means an administrator compared it with the official source. It is not a government certification, and Scheme Saathi is not an official channel.</p>
+          <div class="note">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+            <span>Always confirm eligibility, benefits, fees and deadlines on the department portal. The prototype never submits an application and never claims official approval.</span>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h3>Try the demo</h3>
+          <p>Sign in on the hosted prototype. It is seeded with 24 sample schemes, one demo citizen and an administrator.</p>
+          <table class="creds">
+            <thead><tr><th scope="col">Role</th><th scope="col">Email</th><th scope="col">Password</th></tr></thead>
+            <tbody>
+              <tr><td>Citizen</td><td><code>demo@schemesaathi.local</code></td><td><code>Demo@12345</code></td></tr>
+              <tr><td>Admin</td><td><code>admin@schemesaathi.local</code></td><td><code>Admin@12345</code></td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:14px;font-size:12.5px">Demo credentials for the hackathon build. Change every seed password and <code>SECRET_KEY</code> before any real deployment.</p>
+          <a class="btn btn-primary btn-sm" href="https://scheme-saathi-production.up.railway.app/auth/login" target="_blank" rel="noopener noreferrer">Sign in to the live app</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="docs" aria-labelledby="docs-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Read the work</p>
+        <h2 id="docs-title">Documentation and source.</h2>
+        <p>Architecture, API contracts, deployment steps and the demo script are all in the repository.</p>
+      </div>
+
+      <div class="doc-grid">
+        <a class="doc reveal" href="https://github.com/gowrisankaran25/Scheme-Saati/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">
+          <span class="ic" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <span><strong>Architecture</strong><span>Agents, models, request flow and design decisions</span></span>
+        </a>
+        <a class="doc reveal" href="https://github.com/gowrisankaran25/Scheme-Saati/blob/main/docs/API.md" target="_blank" rel="noopener noreferrer">
+          <span class="ic" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 6l-2 12"/></svg></span>
+          <span><strong>API reference</strong><span>Every <code>/api/v1</code> endpoint and response shape</span></span>
+        </a>
+        <a class="doc reveal" href="https://github.com/gowrisankaran25/Scheme-Saati/blob/main/docs/DEPLOYMENT.md" target="_blank" rel="noopener noreferrer">
+          <span class="ic" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 19h16"/></svg></span>
+          <span><strong>Deployment guide</strong><span>Production configuration and hardening</span></span>
+        </a>
+        <a class="doc reveal" href="https://github.com/gowrisankaran25/Scheme-Saati/blob/main/docs/RAILWAY.md" target="_blank" rel="noopener noreferrer">
+          <span class="ic" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span>
+          <span><strong>Railway deployment</strong><span>Railpack, PostgreSQL and environment variables</span></span>
+        </a>
+        <a class="doc reveal" href="https://github.com/gowrisankaran25/Scheme-Saati/blob/main/docs/DEMO.md" target="_blank" rel="noopener noreferrer">
+          <span class="ic" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
+          <span><strong>Demo workflow</strong><span>A five-minute judge walkthrough</span></span>
+        </a>
+        <a class="doc reveal" href="https://github.com/gowrisankaran25/Scheme-Saati/blob/main/docs/schema.json" target="_blank" rel="noopener noreferrer">
+          <span class="ic" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+          <span><strong>Database schema</strong><span>Exported JSON for all 15 tables</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cta-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div>
+          <h2 id="cta-title">See the agents run.</h2>
+          <p>Open the hosted prototype, run an eligibility check and expand the agent trace on any assistant answer.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://scheme-saathi-production.up.railway.app" target="_blank" rel="noopener noreferrer">Open live demo</a>
+          <a class="btn btn-ghost" href="https://github.com/gowrisankaran25/Scheme-Saati" target="_blank" rel="noopener noreferrer">Browse the repository</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong style="color:var(--navy)">Scheme Saathi</strong> · built for GENISYS ’27 Agentic AI Hackathon.
+      <div>Sample data only. Not an official government portal. Apache-2.0 licensed.</div>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/gowrisankaran25/Scheme-Saati" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/gowrisankaran25/Scheme-Saati/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
+      <a href="https://scheme-saathi-production.up.railway.app/api/v1/health" target="_blank" rel="noopener noreferrer">API health</a>
+      <a href="#main">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
